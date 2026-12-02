@@ -312,13 +312,18 @@ quietly: a component can render with no styles at all and no error.
 1. **Typecheck and build.** In Vite, `npm run build` does both. Both must
    pass.
 2. **Check the built CSS.** Colors must keep `light-dark()`, every StyleX
-   variable used must be defined, and the layers must be in order:
+   variable used must be defined, and the layers must be in order. The
+   check reads the page the way the browser does: the inline `<style>` in
+   `dist/index.html` (where step 5 put the layer order), then the CSS
+   files.
 
    ```sh
    node -e "
    const fs = require('fs'), path = require('path');
    const dir = 'dist/assets';
-   const css = fs.readdirSync(dir).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('');
+   const html = fs.existsSync('dist/index.html') ? fs.readFileSync('dist/index.html', 'utf8') : '';
+   const inline = [...html.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map(m => m[1]).join('');
+   const css = inline + fs.readdirSync(dir).filter(f => f.endsWith('.css')).map(f => fs.readFileSync(path.join(dir, f), 'utf8')).join('');
    const defined = new Set([...css.matchAll(/(--x[a-z0-9]+)\s*:/g)].map(m => m[1]));
    const missing = [...new Set([...css.matchAll(/var\((--x[a-z0-9]+)/g)].map(m => m[1]))].filter(v => !defined.has(v));
    const layers = [...new Set([...css.matchAll(/@layer\s*([\w.,\s-]+?)\s*[;{]/g)].flatMap(m => m[1].split(/\s*,\s*/)))];
@@ -330,7 +335,9 @@ quietly: a component can render with no styles at all and no error.
 
    `light-dark() kept` must be `true` (if not, recheck step 4),
    `undefined StyleX vars` must be `none`, and the layer order must start
-   `reset < ui-sdk` and end with StyleX's `priority` layers.
+   `reset < ui-sdk` and end with StyleX's `priority` layers. Frameworks
+   without a built `index.html` (Next.js, TanStack Start) put the layer
+   order in the root layout instead; check it there, or in the browser.
 3. **Look at it in the dev server, if you can.** The build can be right
    while the dev server is wrong: a missing step 5 only shows there. With a
    browser or browser tool, open the dev server and check a component's

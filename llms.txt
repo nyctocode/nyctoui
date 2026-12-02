@@ -1,6 +1,6 @@
 # NyctoUI
 
-> React components for dense, quiet product interfaces: menus, selects, trees, a sidebar, dialogs and about forty more. ui-sdk does the behavior and StyleX does the styling. NyctoUI is installed by agents: there is no npm package. An agent copies each component's source into the project and adapts its imports, following the installation guide.
+> React components for dense, quiet product interfaces. ui-sdk does the behavior and StyleX does the styling. NyctoUI is in beta: the components published so far are listed below, and each beta adds more. NyctoUI is installed by agents: there is no npm package. An agent copies each component's source into the project and adapts its imports, following the installation guide.
 
 To set up NyctoUI or add a component, read the installation guide first and follow it step by step. It covers asking the user where files go, installing packages, configuring StyleX, copying components, rewriting imports and verifying the result.
 
