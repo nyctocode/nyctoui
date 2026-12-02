@@ -1,0 +1,25 @@
+# NyctoUI
+
+> React components for dense, quiet product interfaces: menus, selects, trees, a sidebar, dialogs and about forty more. ui-sdk does the behavior and StyleX does the styling. NyctoUI is installed by agents: there is no npm package. An agent copies each component's source into the project and adapts its imports, following the installation guide.
+
+To set up NyctoUI or add a component, read the installation guide first and follow it step by step. It covers asking the user where files go, installing packages, configuring StyleX, copying components, rewriting imports and verifying the result.
+
+## Start here
+
+- [Installation guide](https://r.nyctoui.dev/install.md): set up a project, add components, verify, update.
+- [Registry](https://r.nyctoui.dev/registry.json): every component with its files, the components it requires, and its npm packages. Generated; always current.
+- [Versions](https://r.nyctoui.dev/versions.json): every release. Any file as it was in one release is at `https://r.nyctoui.dev/v<version>/<path>`; unprefixed URLs serve the latest.
+
+## Components
+
+Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, props, examples, keyboard behavior) when one has been written, and its source at the paths the registry lists. The registry is the full, current list.
+
+- [Button](https://r.nyctoui.dev/specs/button.md): Pill-shaped action in four variants and three sizes.
+- [Dropdown](https://r.nyctoui.dev/specs/dropdown.md): Menu of actions, choices and submenus.
+
+## Design
+
+- Neutral and dense: 14px control text, a 24 / 32 / 40px control height scale, pill buttons, hairline borders, color only for status.
+- Every length, color, radius and duration is a token in `tokens.stylex.ts`. Build new UI from the tokens so it matches the components.
+- Light and dark follow `color-scheme`; every color is a `light-dark()` value.
+- Components take no `className` or `style`; adjust them through the `sx` prop with StyleX styles.
