@@ -285,8 +285,8 @@ const neutrals = (h: number, k: number) => ({
   // Code blocks in the docs: a step off bgMain in either direction.
   bgCode: pair(h, k, [0.975, 0.006], [0.205, 0.01]),
 
-  // Surfaces. Dark values for card and popover are measured from the app,
-  // where raised surfaces get lighter than the page behind them.
+  // Surfaces. In dark mode raised surfaces get lighter than the page behind
+  // them, as shadows alone don't read on a dark ground.
   bgCard: onWhite(h, k, [0.218, 0.011]),
   bgPopover: onWhite(h, k, [0.248, 0.012]),
 
@@ -333,6 +333,12 @@ export const colors = stylex.defineVars({
   bgOverlay: 'light-dark(oklch(0 0 0 / 0.2), oklch(0 0 0 / 0.5))',
   bgHover: 'light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.07))',
   bgActive: 'light-dark(oklch(0 0 0 / 0.08), oklch(1 0 0 / 0.12))',
+  // Dims a photo outside a crop selection. The same in both themes: it sits
+  // on an image, not on the page, so it should not follow color-scheme.
+  bgScrim: 'oklch(0 0 0 / 0.5)',
+  // Strokes drawn over a photo (crop edges, thirds), white in both themes.
+  strokeOnImage: 'oklch(1 0 0 / 0.9)',
+  strokeOnImageSubtle: 'oklch(1 0 0 / 0.4)',
 
   // Tinted fill for borderless controls: secondary buttons, select triggers.
   bgTint: 'light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.07))',
@@ -361,9 +367,10 @@ export const colors = stylex.defineVars({
   green: 'oklch(0.637 0.175 146.7)',
   blue: 'oklch(0.712 0.151 249.9)',
   teal: 'oklch(0.716 0.123 208.5)',
-  // Status colors for 12px text on a tint of themselves, as in a Badge. The
-  // fills above are too light to read as text on white; these clear 4.5:1
-  // against their own 14% tint over bgMain in both themes, keeping the hue.
+  // Status colors for text: 12px on a tint of themselves, as in a Badge, or
+  // on a plain surface, as in an error message. The fills above are too
+  // light to read as text on white; these clear 4.5:1 against their own 14%
+  // tint over bgMain in both themes, keeping the hue.
   redInk: 'light-dark(oklch(0.51 0.18 25), oklch(0.75 0.14 22))',
   orangeInk: 'light-dark(oklch(0.52 0.14 45), oklch(0.78 0.14 50))',
   yellowInk: 'light-dark(oklch(0.51 0.1 85), oklch(0.85 0.13 90))',
@@ -418,7 +425,8 @@ export const shadows = stylex.defineVars({
 
 export const motion = stylex.defineVars({
   quick: '0.1s',
-  // Hover and focus transitions on controls, as timed in the app.
+  // Hover and focus transitions on controls: long enough to soften a color
+  // change, short enough that a quick pass over a row never lags.
   control: '0.15s',
   highlightFadeOut: '0.15s',
   regular: '0.25s',
@@ -441,6 +449,9 @@ export const motion = stylex.defineVars({
   // it eases in and out: an ease-out curve would snap back at each restart.
   progressSweep: '1.6s',
   easeInOutCubic: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
+  // One breath of a loading skeleton, dim and back. As slow as the progress
+  // sweep, so a page of placeholders reads as waiting, not flashing.
+  skeletonPulse: '1.6s',
   // How long a scrollbar stays after the pointer leaves or scrolling stops,
   // so it does not flicker away between two flicks of the wheel.
   scrollbarLinger: '0.4s',
@@ -461,7 +472,7 @@ export const motion = stylex.defineVars({
 })
 
 /**
- * The landing's component glyphs (`landing/glyphs.tsx`), each acting out its
+ * The docs site's landing page glyphs, each acting out its
  * component on hover. Enter, exit and travel reuse `motion` (regular,
  * control, quick and their curves); these are the steps between the parts of
  * one gesture, so a part that would cross another waits its turn. They are
@@ -526,9 +537,10 @@ const landingNeutrals = (h: number, k: number) => ({
 
 /**
  * The marketing landing page sits on a darker blue-gray ground, the Nyctocode
- * studio site's #eaedf1, with white panels on top. `home.tsx` maps these onto
- * `colors` with `createTheme`; the docs keep the near-white ground. Light mode
- * only: dark values repeat the defaults.
+ * studio site's #eaedf1, with white panels on top. The docs site's home page
+ * maps these onto `colors` with `createTheme`; the docs keep the near-white
+ * ground. Light mode only: dark values repeat the defaults. Components don't
+ * use them.
  *
  * The ground is 0.055 L below white, so text and borders step down with it:
  * textTertiary 0.542 → 0.52 keeps 4.5:1 (it would fall to 4.3:1),
@@ -635,7 +647,8 @@ export const device = stylex.defineVars({
  *
  * A tint is three themes, over `colors`, `heatmap` and `landing`. Apply them
  * to an element and its subtree takes the tint, as color-scheme does:
- * `stylex.props(tintRed, tintRedHeatmap, tintRedLanding)`. Blue is the default, so `tintBlue`
+ * `stylex.props(tintRed, tintRedHeatmap)`, plus `tintRedLanding` where the
+ * landing tokens are used. Blue is the default, so `tintBlue`
  * only matters to restore it inside another tint. Gray drops the chroma to
  * pure grays.
  */

@@ -137,7 +137,15 @@ function ItemBody({
   return (
     <>
       {icon != null && <span {...stylex.props(styles.icon)}>{icon}</span>}
-      <span {...stylex.props(styles.label)}>{children}</span>
+      <span {...stylex.props(styles.label)}>
+        {React.Children.map(children, (child) =>
+          typeof child === 'string' ? (
+            <span {...stylex.props(styles.truncate)}>{child}</span>
+          ) : (
+            child
+          ),
+        )}
+      </span>
       {trailing}
     </>
   )
@@ -384,7 +392,8 @@ export function DropdownSubContent({
 /* Styles                                                                     */
 /* -------------------------------------------------------------------------- */
 
-// Popup radius 12, highlight inset 6 and highlight radius 8 are the app's.
+// Popup radius 12, highlight inset 6 and highlight radius 8: the popup
+// family's values, shared with Select and Command.
 const LIST_PADDING = sizes._3
 
 const styles = stylex.create({
@@ -472,8 +481,9 @@ const styles = stylex.create({
     userSelect: 'none',
     WebkitTapHighlightColor: 'transparent',
   },
+  // redInk: the `red` fill is too light to read as 14px text on white.
   itemDanger: {
-    color: colors.red,
+    color: colors.redInk,
   },
   linkItem: {
     textDecoration: 'none',
@@ -507,7 +517,17 @@ const styles = stylex.create({
     flexBasis: 0,
     gap: sizes._4,
     minWidth: 0,
+    // Clips anything a long label holds, so it can't run under the shortcut
+    // or past the popup's max width.
+    overflow: 'hidden',
     whiteSpace: 'nowrap',
+  },
+  // Plain-text labels end in an ellipsis; a flex container can't draw one
+  // for its own text, so the text gets a block of its own.
+  truncate: {
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
   },
   indicator: {
     display: 'inline-flex',
@@ -529,6 +549,8 @@ const styles = stylex.create({
   },
   shortcut: {
     display: 'inline-flex',
+    // The label's text gives way to a long label, never the shortcut.
+    flexShrink: 0,
     alignItems: 'center',
     gap: sizes._2,
     marginInlineStart: 'auto',

@@ -13,6 +13,7 @@ import {
   fontWeights,
   fonts,
   lineHeights,
+  media,
   motion,
   radii,
   shadows,
@@ -173,7 +174,8 @@ const styles = stylex.create({
     width: controls.iconSize,
     height: controls.iconSize,
     animationName: spin,
-    animationDuration: '0.7s',
+    // Slowed, not stopped, under reduced motion: it still says “working”.
+    animationDuration: { default: '0.7s', [media.reducedMotion]: '2.1s' },
     animationTimingFunction: 'linear',
     animationIterationCount: 'infinite',
   },
@@ -185,31 +187,32 @@ const variants = stylex.create({
     boxShadow: shadows.control,
     backgroundColor: {
       default: colors.brandBg,
-      ':hover': colors.brandBgHover,
-      ':active': colors.brandBgActive,
+      ':hover': { default: null, [media.hover]: colors.brandBgHover },
+      ':active': { default: colors.brandBgActive, [media.hover]: colors.brandBgActive },
       '[data-open]': colors.brandBgActive,
     },
   },
-  // Borderless tinted fill, as in the app; hover and press deepen the tint.
+  // Borderless tinted fill, quieter than a border in a dense row; hover and
+  // press deepen the tint.
   secondary: {
     color: colors.textPrimary,
     backgroundColor: {
       default: colors.bgTint,
-      ':hover': colors.bgTintHover,
-      ':active': colors.bgTintActive,
+      ':hover': { default: null, [media.hover]: colors.bgTintHover },
+      ':active': { default: colors.bgTintActive, [media.hover]: colors.bgTintActive },
       '[data-open]': colors.bgTintHover,
     },
   },
   ghost: {
     color: {
       default: colors.textSecondary,
-      ':hover': colors.textPrimary,
+      ':hover': { default: null, [media.hover]: colors.textPrimary },
       '[data-open]': colors.textPrimary,
     },
     backgroundColor: {
       default: 'transparent',
-      ':hover': colors.bgHover,
-      ':active': colors.bgActive,
+      ':hover': { default: null, [media.hover]: colors.bgHover },
+      ':active': { default: colors.bgActive, [media.hover]: colors.bgActive },
       '[data-open]': colors.bgHover,
     },
   },
@@ -218,8 +221,8 @@ const variants = stylex.create({
     boxShadow: shadows.control,
     backgroundColor: {
       default: colors.red,
-      ':hover': colors.redHover,
-      ':active': colors.redActive,
+      ':hover': { default: null, [media.hover]: colors.redHover },
+      ':active': { default: colors.redActive, [media.hover]: colors.redActive },
       '[data-open]': colors.redActive,
     },
   },

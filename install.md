@@ -91,7 +91,7 @@ defaults that fit the project:
   - **Demo:** Button and Dropdown, with a small example: a row of buttons
     and a menu opened from one. It is the quickest way to see NyctoUI
     working, and the menu proves popups, layers and motion work too.
-  - **All components:** every component in the registry, about forty, plus
+  - **All components:** every component in the registry, plus
     the npm packages they need (`dependencies` across all entries).
   - **Only what I name:** specific components, or none for now.
 
@@ -186,6 +186,20 @@ has to go in `index.html`, first thing in `<head>`:
 With a framework that renders the document in React (Next.js, TanStack
 Start, React Router), put the same `<style>` first in the root layout's
 `<head>`.
+
+Leave the project's viewport tag as it is unless the app is meant for
+phones. Drawer, Sidebar Layout, Toast and Keyboard pad themselves with the
+screen's safe areas (`env(safe-area-inset-*)`), which are 0 unless the page
+opts in with `viewport-fit=cover`. If it does, the page itself must keep its
+own content clear of the notch:
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+```
+
+Never add `maximum-scale` or `user-scalable=no`: NyctoUI's inputs are 16px
+on touch screens, so iOS doesn't zoom into them, and people must still be
+able to zoom.
 
 ### 6. Copy the style files
 

@@ -1,6 +1,6 @@
 /*
- * Global reset. Based on Tailwind v4's preflight, merged with the rules this
- * project already had, trimmed where StyleX tokens own the decision.
+ * Global reset. Based on Tailwind v4's preflight, trimmed where StyleX tokens
+ * own the decision.
  *
  * Everything sits inside `@layer reset`: StyleX emits layered rules
  * (useCSSLayers), and unlayered CSS would otherwise override them. The layer

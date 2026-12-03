@@ -1,6 +1,6 @@
 # NyctoUI
 
-> React components for dense, quiet product interfaces. ui-sdk does the behavior and StyleX does the styling. NyctoUI is in beta: the components published so far are listed below, and each beta adds more. NyctoUI is installed by agents: there is no npm package. An agent copies each component's source into the project and adapts its imports, following the installation guide.
+> React components for dense, quiet product interfaces. ui-sdk does the behavior and StyleX does the styling. NyctoUI is in beta: every component is listed below, and APIs may still change between betas. NyctoUI is installed by agents: there is no npm package. An agent copies each component's source into the project and adapts its imports, following the installation guide.
 
 To set up NyctoUI or add a component, read the installation guide first and follow it step by step. It covers asking the user where files go, installing packages, configuring StyleX, copying components, rewriting imports and verifying the result.
 
@@ -14,8 +14,57 @@ To set up NyctoUI or add a component, read the installation guide first and foll
 
 Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, props, examples, keyboard behavior) when one has been written, and its source at the paths the registry lists. The registry is the full, current list.
 
+- [Accordion](https://r.nyctoui.dev/specs/accordion.md): Sections that open from their headings, one or several at a time.
+- [Attachment](https://r.nyctoui.dev/specs/attachment.md): A file as a card, with its upload progress or error.
+- [Badge](https://r.nyctoui.dev/specs/badge.md): Short label for a status, a count or a category.
+- [Banner](https://r.nyctoui.dev/specs/banner.md): Strip across the top of a page for a release, a beta or an outage.
+- [Blockquote](https://r.nyctoui.dev/specs/blockquote.md): Words quoted from someone else, with an optional attribution.
+- [Breadcrumbs](https://r.nyctoui.dev/specs/breadcrumbs.md): Trail of links to the current page, with collapsed steps.
 - [Button](https://r.nyctoui.dev/specs/button.md): Pill-shaped action in four variants and three sizes.
+- [Calendar](https://r.nyctoui.dev/specs/calendar.md): Month grids for a date, several dates or a range.
+- [Callout](https://r.nyctoui.dev/specs/callout.md): Boxed aside in the content for a tip, a note or a warning.
+- [Character Counter](https://r.nyctoui.dev/specs/character-counter.md): Counts characters or words in a field against a limit.
+- [Checkbox](https://r.nyctoui.dev/specs/checkbox.md): Box that checks and unchecks, alone or in a group.
+- [Collapsible](https://r.nyctoui.dev/specs/collapsible.md): Trigger that shows and hides a panel of content.
+- [Color Picker](https://r.nyctoui.dev/specs/color-picker.md): Picks a color from an area, sliders, typed CSS or presets.
+- [Command](https://r.nyctoui.dev/specs/command.md): Searchable list of commands, inline or as a ⌘ K palette.
+- [Copy Button](https://r.nyctoui.dev/specs/copy-button.md): Copies text to the clipboard and shows that it did.
+- [Date Picker](https://r.nyctoui.dev/specs/date-picker.md): Date field with a calendar popup, for a date or a range.
+- [Dialog](https://r.nyctoui.dev/specs/dialog.md): Modal window for a form, a document or a confirmation.
+- [Drawer](https://r.nyctoui.dev/specs/drawer.md): Panel that slides in from an edge and swipes away.
 - [Dropdown](https://r.nyctoui.dev/specs/dropdown.md): Menu of actions, choices and submenus.
+- [Emoji Picker](https://r.nyctoui.dev/specs/emoji-picker.md): Searchable emoji grid with skin tones, loaded on demand.
+- [Field](https://r.nyctoui.dev/specs/field.md): Label, description and error wired to a control.
+- [File Upload](https://r.nyctoui.dev/specs/file-upload.md): Takes files from a drop zone, the picker or a paste.
+- [Heatmap](https://r.nyctoui.dev/specs/heatmap.md): Grid of cells shaded by value, such as a year of activity.
+- [Image Cropper](https://r.nyctoui.dev/specs/image-cropper.md): Crops an image with a resizable selection or a pan-and-zoom frame.
+- [Input](https://r.nyctoui.dev/specs/input.md): Text input that works alone or with icons and addons.
+- [Kbd](https://r.nyctoui.dev/specs/kbd.md): Keycap for a key or shortcut the user presses.
+- [Keyboard](https://r.nyctoui.dev/specs/keyboard.md): On-screen keyboard laid out like the iPhone’s and iPad’s.
+- [Label](https://r.nyctoui.dev/specs/label.md): Names any control and passes a press on to it.
+- [Masked Value](https://r.nyctoui.dev/specs/masked-value.md): A key, token or card number drawn with most of it hidden.
+- [Meter](https://r.nyctoui.dev/specs/meter.md): A quantity within a range, such as storage used.
+- [Number Input](https://r.nyctoui.dev/specs/number-input.md): Numeric field with step buttons, formatting and drag to scrub.
+- [Panel](https://r.nyctoui.dev/specs/panel.md): Titled card of rows, as on a settings page.
+- [Password Input](https://r.nyctoui.dev/specs/password-input.md): Password field with a show toggle, Caps Lock hint and rules.
+- [Phone](https://r.nyctoui.dev/specs/phone.md): An iPhone drawn to scale, with a screen for real content.
+- [Popover](https://r.nyctoui.dev/specs/popover.md): Panel anchored to a button, for a short form or details.
+- [Progress](https://r.nyctoui.dev/specs/progress.md): How far a task has got, or that it is still running.
+- [Resizable](https://r.nyctoui.dev/specs/resizable.md): Panels resized by dragging the line between them.
+- [Scroll Area](https://r.nyctoui.dev/specs/scroll-area.md): Native scrolling with a thin bar that slides in on hover.
+- [Segmented Control](https://r.nyctoui.dev/specs/segmented-control.md): Picks one of a few options from a row of segments.
+- [Select](https://r.nyctoui.dev/specs/select.md): Picks one value from a list that opens over the trigger.
+- [Sidebar](https://r.nyctoui.dev/specs/sidebar.md): Navigation column with groups, rows and a scrolling body.
+- [Skeleton](https://r.nyctoui.dev/specs/skeleton.md): Placeholder in the shape of content that is still loading.
+- [Slider](https://r.nyctoui.dev/specs/slider.md): Picks a value or a range by dragging along a track.
+- [Switch](https://r.nyctoui.dev/specs/switch.md): Turns a setting on or off, taking effect at once.
+- [Table](https://r.nyctoui.dev/specs/table.md): Rows of data that sort, select, pin and scroll both ways.
+- [Tag Input](https://r.nyctoui.dev/specs/tag-input.md): Collects tags: typed, pasted or picked from suggestions.
+- [Textarea](https://r.nyctoui.dev/specs/textarea.md): Multi-line text input that can grow with its content.
+- [Toast](https://r.nyctoui.dev/specs/toast.md): Brief notices that stack in a corner and swipe away.
+- [Tooltip](https://r.nyctoui.dev/specs/tooltip.md): Short label for a control, shown on hover and focus.
+- [Tree](https://r.nyctoui.dev/specs/tree.md): Nested, expandable rows with arrow-key navigation.
+- [Web Preview](https://r.nyctoui.dev/specs/web-preview.md): A web page framed in the app, with load time and size.
 
 ## Design
 

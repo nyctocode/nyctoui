@@ -53,10 +53,10 @@ before the label, tinted quieter than it).
 | `DropdownTrigger` | The button that opens the menu. Renders a plain `<button>`. Carries `data-open` while open. | `render`: pass `<Button />` for a styled trigger. |
 | `DropdownContent` | The popup. | `side` (`'bottom'`), `align` (`'start'`), `sideOffset` (6), `alignOffset` (0), `collisionPadding` (8), `finalFocus`, `bare` (drops the padded list, for a custom panel). |
 | `DropdownItem` | An action; closes the menu when chosen. | `onClick`, `variant` (`'default' \| 'danger'`), `disabled`, `icon`, `label` (typeahead text when children aren't plain text). |
-| `DropdownLinkItem` | An item that is a link; renders `<a>`. | `href`, `render` (router link), `closeOnClick` (true), `icon`. |
+| `DropdownLinkItem` | An item that is a link; renders `<a>`. | `href`, `render` (router link), `closeOnSelect` (true), `icon`. |
 | `DropdownCheckboxItem` | Toggles; keeps the menu open. | `checked` / `defaultChecked`, `onCheckedChange(checked, details)`, `icon`. |
 | `DropdownRadioGroup` | Holds radio items; one value at a time. | `value` / `defaultValue`, `onValueChange(value, details)`. |
-| `DropdownRadioItem` | One choice in a radio group; keeps the menu open. | `value`, `closeOnClick` (false), `icon`. |
+| `DropdownRadioItem` | One choice in a radio group; keeps the menu open. | `value`, `closeOnSelect` (false), `icon`. |
 | `DropdownSub` | A submenu. | `open` / `defaultOpen` / `onOpenChange`, `delay`. |
 | `DropdownSubTrigger` | The item that opens a submenu; the arrow is built in. | `icon`. |
 | `DropdownSubContent` | The submenu popup. | Same as `DropdownContent`. |

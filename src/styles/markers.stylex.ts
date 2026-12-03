@@ -72,3 +72,9 @@ export const attachmentRoot = stylex.defineMarker()
  * from the text above, while a trigger on its own sits flush.
  */
 export const fileUploadDropzone = stylex.defineMarker()
+
+/**
+ * Marks an accordion trigger so its chevron can turn when the trigger
+ * carries `data-open`.
+ */
+export const accordionTrigger = stylex.defineMarker()
