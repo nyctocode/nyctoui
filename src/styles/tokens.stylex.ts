@@ -242,13 +242,36 @@ export const media = stylex.defineConsts({
  * lightness, which matches the earlier pure grays, so contrast is unchanged.
  *
  * `neutrals(hue, k)` builds the whole set from that one table, so a tint
- * (see `tint*` at the end of this file) is the same palette turned to another
- * hue: every lightness stays put, so every contrast pair holds on every tint.
- * `k` scales the chroma; 0 gives pure grays.
+ * is the same palette turned to another hue: every lightness stays put, so
+ * every contrast pair holds on every tint. `k` scales the chroma; 0 gives pure
+ * grays.
  */
 
-/** The default neutral hue: the Nyctocode blue-gray. */
-const NEUTRAL_HUE = 256
+/**
+ * The neutral tints, as a hue and a chroma scale for `neutrals()`. Blue is the
+ * Nyctocode blue-gray; gray drops the chroma to pure grays.
+ */
+const TINTS = {
+  blue: { hue: 256, chroma: 1 },
+  gray: { hue: 256, chroma: 0 },
+  purple: { hue: 300, chroma: 1 },
+  pink: { hue: 350, chroma: 1 },
+  red: { hue: 22, chroma: 1 },
+  orange: { hue: 55, chroma: 1 },
+  green: { hue: 150, chroma: 1 },
+}
+
+/**
+ * The project's tint: every neutral token (`colors`, `heatmap`, `landing`,
+ * `device`) is built on it. Set once at install, from the user's answer;
+ * change it to retint the whole project. The other tints exist only as
+ * switchable themes at the end of this file, and only when the project keeps
+ * all of them.
+ */
+const TINT: keyof typeof TINTS = 'blue'
+
+const NEUTRAL_HUE = TINTS[TINT].hue
+const NEUTRAL_CHROMA = TINTS[TINT].chroma
 
 /** A neutral at lightness `l` and chroma `c × k` on hue `h`. */
 const ink = (l: number, c: number, h: number, k: number) =>
@@ -325,7 +348,7 @@ const neutrals = (h: number, k: number) => ({
 })
 
 export const colors = stylex.defineVars({
-  ...neutrals(NEUTRAL_HUE, 1),
+  ...neutrals(NEUTRAL_HUE, NEUTRAL_CHROMA),
 
   // Hue-free overlays: black or white at low alpha, so they sit on any tint.
   bgTranslucent: 'light-dark(oklch(0 0 0 / 0.02), oklch(1 0 0 / 0.05))',
@@ -547,7 +570,9 @@ const landingNeutrals = (h: number, k: number) => ({
  * textQuaternary 0.618 → 0.585 keeps the ~3.6:1 it had on white, and the
  * borders open the same gap from the ground they had from white.
  */
-export const landing = stylex.defineVars(landingNeutrals(NEUTRAL_HUE, 1))
+export const landing = stylex.defineVars(
+  landingNeutrals(NEUTRAL_HUE, NEUTRAL_CHROMA),
+)
 
 /** The heatmap's hue-carrying steps, built like `neutrals`. */
 const heatmapNeutrals = (h: number, k: number) => ({
@@ -565,7 +590,7 @@ const heatmapNeutrals = (h: number, k: number) => ({
  * busiest days stand out against a dark page in both themes.
  */
 export const heatmap = stylex.defineVars({
-  ...heatmapNeutrals(NEUTRAL_HUE, 1),
+  ...heatmapNeutrals(NEUTRAL_HUE, NEUTRAL_CHROMA),
   level1: 'light-dark(oklch(0.87 0.08 150), oklch(0.36 0.07 150))',
   level2: 'light-dark(oklch(0.75 0.13 150), oklch(0.48 0.11 150))',
   level3: 'light-dark(oklch(0.62 0.15 150), oklch(0.61 0.14 150))',
@@ -630,9 +655,10 @@ export const device = stylex.defineVars({
 
   // Near-black on the textPrimary hue in both themes, a step deeper on a
   // dark screen so it still separates from bgMain.
-  colorIsland: 'light-dark(oklch(0.22 0.01 256), oklch(0.1 0.005 256))',
+  colorIsland: pair(NEUTRAL_HUE, NEUTRAL_CHROMA, [0.22, 0.01], [0.1, 0.005]),
 })
 
+// nyctoui:tints:start
 /* -------------------------------------------------------------------------- */
 /* Tints                                                                      */
 /* -------------------------------------------------------------------------- */
@@ -645,82 +671,106 @@ export const device = stylex.defineVars({
  * reads as an equal amount of tint on every hue. Status colors, overlays and
  * the syntax palette do not move.
  *
+ * These themes are for switching tint at runtime, as the docs' theme menu
+ * does. A project that uses one tint sets `TINT` above and deletes this whole
+ * section, marker lines included: nothing in the components imports it.
+ *
  * A tint is three themes, over `colors`, `heatmap` and `landing`. Apply them
  * to an element and its subtree takes the tint, as color-scheme does:
  * `stylex.props(tintRed, tintRedHeatmap)`, plus `tintRedLanding` where the
- * landing tokens are used. Blue is the default, so `tintBlue`
- * only matters to restore it inside another tint. Gray drops the chroma to
- * pure grays.
+ * landing tokens are used. The tint named by `TINT` is the default, so its
+ * theme only matters to restore it inside another tint.
  */
 
-export const tintBlue = stylex.createTheme(colors, neutrals(NEUTRAL_HUE, 1))
+export const tintBlue = stylex.createTheme(
+  colors,
+  neutrals(TINTS.blue.hue, TINTS.blue.chroma),
+)
 export const tintBlueHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(NEUTRAL_HUE, 1),
+  heatmapNeutrals(TINTS.blue.hue, TINTS.blue.chroma),
 )
 export const tintBlueLanding = stylex.createTheme(
   landing,
-  landingNeutrals(NEUTRAL_HUE, 1),
+  landingNeutrals(TINTS.blue.hue, TINTS.blue.chroma),
 )
 
-export const tintGray = stylex.createTheme(colors, neutrals(NEUTRAL_HUE, 0))
+export const tintGray = stylex.createTheme(
+  colors,
+  neutrals(TINTS.gray.hue, TINTS.gray.chroma),
+)
 export const tintGrayHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(NEUTRAL_HUE, 0),
+  heatmapNeutrals(TINTS.gray.hue, TINTS.gray.chroma),
 )
 export const tintGrayLanding = stylex.createTheme(
   landing,
-  landingNeutrals(NEUTRAL_HUE, 0),
+  landingNeutrals(TINTS.gray.hue, TINTS.gray.chroma),
 )
 
-export const tintPurple = stylex.createTheme(colors, neutrals(300, 1))
+export const tintPurple = stylex.createTheme(
+  colors,
+  neutrals(TINTS.purple.hue, TINTS.purple.chroma),
+)
 export const tintPurpleHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(300, 1),
+  heatmapNeutrals(TINTS.purple.hue, TINTS.purple.chroma),
 )
 export const tintPurpleLanding = stylex.createTheme(
   landing,
-  landingNeutrals(300, 1),
+  landingNeutrals(TINTS.purple.hue, TINTS.purple.chroma),
 )
 
-export const tintPink = stylex.createTheme(colors, neutrals(350, 1))
+export const tintPink = stylex.createTheme(
+  colors,
+  neutrals(TINTS.pink.hue, TINTS.pink.chroma),
+)
 export const tintPinkHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(350, 1),
+  heatmapNeutrals(TINTS.pink.hue, TINTS.pink.chroma),
 )
 export const tintPinkLanding = stylex.createTheme(
   landing,
-  landingNeutrals(350, 1),
+  landingNeutrals(TINTS.pink.hue, TINTS.pink.chroma),
 )
 
-export const tintRed = stylex.createTheme(colors, neutrals(22, 1))
+export const tintRed = stylex.createTheme(
+  colors,
+  neutrals(TINTS.red.hue, TINTS.red.chroma),
+)
 export const tintRedHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(22, 1),
+  heatmapNeutrals(TINTS.red.hue, TINTS.red.chroma),
 )
 export const tintRedLanding = stylex.createTheme(
   landing,
-  landingNeutrals(22, 1),
+  landingNeutrals(TINTS.red.hue, TINTS.red.chroma),
 )
 
-export const tintOrange = stylex.createTheme(colors, neutrals(55, 1))
+export const tintOrange = stylex.createTheme(
+  colors,
+  neutrals(TINTS.orange.hue, TINTS.orange.chroma),
+)
 export const tintOrangeHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(55, 1),
+  heatmapNeutrals(TINTS.orange.hue, TINTS.orange.chroma),
 )
 export const tintOrangeLanding = stylex.createTheme(
   landing,
-  landingNeutrals(55, 1),
+  landingNeutrals(TINTS.orange.hue, TINTS.orange.chroma),
 )
 
-export const tintGreen = stylex.createTheme(colors, neutrals(150, 1))
+export const tintGreen = stylex.createTheme(
+  colors,
+  neutrals(TINTS.green.hue, TINTS.green.chroma),
+)
 export const tintGreenHeatmap = stylex.createTheme(
   heatmap,
-  heatmapNeutrals(150, 1),
+  heatmapNeutrals(TINTS.green.hue, TINTS.green.chroma),
 )
 export const tintGreenLanding = stylex.createTheme(
   landing,
-  landingNeutrals(150, 1),
+  landingNeutrals(TINTS.green.hue, TINTS.green.chroma),
 )
 
 /**
@@ -738,3 +788,4 @@ export const tintSwatches = stylex.defineConsts({
   orange: 'oklch(0.62 0.09 55)',
   green: 'oklch(0.62 0.09 150)',
 })
+// nyctoui:tints:end

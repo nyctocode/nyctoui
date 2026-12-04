@@ -24,8 +24,9 @@ version, not a guess.
 The guide has two flows:
 
 - **Set up**, once per project: dependencies, StyleX, CSS, the shared style
-  files, a `nyctoui.json` that records the user's choices, and the first
-  components (a demo, all of them, or the ones the user names).
+  files in the tint the user picks, a `nyctoui.json` that records the user's
+  choices, and the first components (a demo, all of them, or the ones the
+  user names).
 - **Add a component**, every time after that.
 
 If the project has no `nyctoui.json` at its root, start with set up. If it
@@ -106,6 +107,25 @@ defaults that fit the project:
   Next.js app without `src/`), suggest that convention instead.
 - **Styles folder.** Default: `src/styles`. NyctoUI adds three files there:
   `tokens.stylex.ts`, `markers.stylex.ts` and `reset.css`.
+- **Tint.** Every neutral in NyctoUI (surfaces, borders, text, the
+  near-black brand) carries a faint hue. The project gets one of them, and
+  only that one: the other tints' colors are left out. Offer the choices by
+  name, with Blue as the default, and say the user can preview each in the
+  theme menu at the top of `https://nyctoui.dev/docs`:
+
+  | Tint | Looks like |
+  |---|---|
+  | Blue (default) | A cool blue-gray. |
+  | Gray | Pure grays, no hue. |
+  | Purple, Pink, Red, Orange, Green | The same grays, turned to that hue. |
+
+  Only the hue moves: lightness, and so contrast, is the same in every
+  tint, and status colors (red errors, green success) stay as they are.
+
+  Also offer **all tints**, for a project that lets its own users switch
+  (as the docs' theme menu does). Then the project keeps every tint as a
+  switchable theme, and one of them, Blue unless the user names another, is
+  the default. Skip this question if the request already names a tint.
 - **What to add.** Default: the demo.
   - **Demo:** Button and Dropdown, with a small example: a row of buttons
     and a menu opened from one. It is the quickest way to see NyctoUI
@@ -140,7 +160,7 @@ suggest a separate folder such as `src/components/nyctoui`. Never overwrite
 an existing file.
 
 If the user says to just go ahead, or answers "defaults", use the defaults
-and say which folders you chose and that you'll add the demo.
+and say which folders and tint you chose and that you'll add the demo.
 
 ### 2. Install the packages
 
@@ -240,7 +260,29 @@ able to zoom.
 ### 6. Copy the style files
 
 Copy every file in `setup.files` into the styles folder: `tokens.stylex.ts`,
-`markers.stylex.ts` and `reset.css`. Copy them unchanged.
+`markers.stylex.ts` and `reset.css`. Copy them unchanged, then make the two
+edits below for the tint from step 1, and no others.
+
+In `tokens.stylex.ts`:
+
+1. **Set the tint.** Change the one line
+
+   ```ts
+   const TINT: keyof typeof TINTS = 'blue'
+   ```
+
+   to the chosen tint's key: `'blue'`, `'gray'`, `'purple'`, `'pink'`,
+   `'red'`, `'orange'` or `'green'` (the keys of `TINTS` just above it).
+   With all tints, set it to the default one. Leave `TINTS` itself alone.
+2. **One tint: delete the other tints.** Delete every line from
+   `// nyctoui:tints:start` to `// nyctoui:tints:end`, both marker lines
+   included. That section holds the switchable themes (`tintBlue`,
+   `tintGreenHeatmap`, `tintSwatches` and the rest); StyleX writes CSS for
+   each one, used or not, and no component imports them. With all tints,
+   keep it as it is.
+
+Then confirm the file still typechecks (it does after both edits; an error
+means a line outside the section was cut).
 
 ### 7. Set up the global CSS
 
@@ -282,12 +324,15 @@ Create `nyctoui.json` at the project root:
     "components": "src/components/ui",
     "styles": "src/styles"
   },
+  "tint": "blue",
+  "allTints": false,
   "components": {}
 }
 ```
 
 Every later "add a component" reads the paths from here, so the user is
-never asked twice.
+never asked twice. `tint` is the `TINT` set in step 6, and `allTints` says
+whether the tints section was kept; updates (see "Updating") reapply both.
 
 ### 9. Add the first components
 
@@ -421,11 +466,25 @@ the user's copy with both: users edit their copies. Bring upstream changes acros
 show the user anything that conflicts with their edits, and never overwrite
 a copy wholesale. Then update the versions in `nyctoui.json`.
 
+`tokens.stylex.ts` is updated the same way, and always carries the step 6
+edits: take the new release's file, set `TINT` to `tint` from
+`nyctoui.json`, and delete the tints section unless `allTints` is true.
+
+To change the tint later, set `TINT` to the new one and update `tint` in
+`nyctoui.json`. To go from one tint to all, copy the tints section from the
+recorded version's `tokens.stylex.ts` back in and set `allTints` to true.
+
 ## Theming and overrides
 
 - Light and dark follow `color-scheme`. The reset sets `light dark` on the
   root, so the system setting decides; set `color-scheme: light` or `dark`
   on any element to force a theme for that subtree.
+- With all tints kept, switch tint the same way: apply a tint's themes to
+  an element, usually `<html>` or the app's root, and its subtree takes
+  that tint. `stylex.props(tintGreen, tintGreenHeatmap)` (add
+  `tintGreenLanding` only if the app uses the `landing` tokens).
+  `tintSwatches` has one readable sample color per tint, for drawing a
+  picker. With one tint, the tint is fixed by `TINT`.
 - Components take no `className` or `style`. To adjust one, pass StyleX
   styles to its `sx` prop; they are merged last.
 - Use the tokens (`colors`, `sizes`, `radii`, `fontSizes` and the rest, from

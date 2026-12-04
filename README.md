@@ -11,8 +11,9 @@ Claude Code, Cursor or any agent that can read a URL and edit files:
 Set up NyctoUI in this project. Follow https://r.nyctoui.dev/install.md
 ```
 
-It asks where your components and styles should go, and whether you want a
-small demo, every component, or only the ones you name. Then it copies the
+It asks where your components and styles should go, which tint your
+neutrals should take (or all of them, to switch at runtime), and whether you
+want a small demo, every component, or only the ones you name. Then it copies the
 source into your project, ready to edit. After that, ask for components by
 name or by what they do: "add a dropdown menu".
 
