@@ -43,7 +43,26 @@ has one, go straight to adding components.
    StyleX's installation guide (below).
 3. **Requirements.** React 19 and TypeScript. If the project is on an older
    React, tell the user before going further.
-4. **Read StyleX's guides.** NyctoUI is styled with StyleX, and StyleX
+4. **Look for another styling system.** NyctoUI brings its own reset,
+   tokens and look, so a CSS framework already in the project competes with
+   it: its global styles (Tailwind's Preflight, Bootstrap's Reboot) can
+   override NyctoUI's components, and the two design languages sit side by
+   side. Check for:
+
+   | System | Signs |
+   |---|---|
+   | Tailwind CSS | `tailwindcss` or `@tailwindcss/*` in `package.json`; `tailwind.config.*`; `@import "tailwindcss"` or `@tailwind` in a CSS file |
+   | shadcn/ui | `components.json` at the root; `class-variance-authority`, `tailwind-merge` or `@radix-ui/*` in `package.json` |
+   | Other CSS frameworks | `bootstrap`, `bulma`, `daisyui`, `unocss`, `@pandacss/dev`, `@mui/material`, `@chakra-ui/react`, `@mantine/core`, `antd`, `styled-components`, `@emotion/react` in `package.json` |
+
+   CSS modules and plain CSS files are not frameworks; step 7 covers them.
+
+   If you find any, report them in set up step 1: what you found and the evidence
+   (the package, config file or import), and ask whether the user wants to
+   remove it or keep it alongside NyctoUI. This applies to fresh projects
+   too: some templates, such as `create-next-app`, add Tailwind by default.
+   If you find none, say nothing and don't ask.
+5. **Read StyleX's guides.** NyctoUI is styled with StyleX, and StyleX
    publishes guides written for agents. Read them before you start; they
    cover what this guide doesn't repeat.
 
@@ -68,7 +87,7 @@ has one, go straight to adding components.
    | Vite config types | `import stylex from '@stylexjs/unplugin'`. | Under `"module": "nodenext"`, use the cast in step 3. |
    | `unstable_moduleResolution` | Listed as an option. | Not needed: NyctoUI's imports are relative. |
 
-5. **Read ui-sdk's docs once it's installed.** NyctoUI's behavior (focus,
+6. **Read ui-sdk's docs once it's installed.** NyctoUI's behavior (focus,
    keyboard, popups, ARIA) comes from ui-sdk, which ships its own docs for
    agents inside the package: start at
    `node_modules/@ui-sdk/react/docs/llms.txt`, and each component's page is
@@ -97,6 +116,23 @@ defaults that fit the project:
 
   Skip this question when the user's request already says what to add
   ("set up NyctoUI and add a date picker").
+- **Existing styling system**, only if "Before you start" found one. Name
+  it and how you found it, then ask: remove it, or keep it alongside
+  NyctoUI? Default: keep. Say what removing would take: the files whose
+  markup uses it (for example how many components use Tailwind classes, or
+  the shadcn components in `components/ui`) would lose their styles, and
+  you won't rewrite them.
+
+  - **Remove:** uninstall its packages, delete its config files
+    (`tailwind.config.*`, `postcss.config.*` if Tailwind is its only
+    plugin, `components.json`) and its imports and directives in CSS and
+    in the bundler config. Don't delete or rewrite the user's components or
+    markup; list the files that still use it so the user can replace them,
+    with NyctoUI components where one fits.
+  - **Keep:** change none of it. Its global CSS has to lose to NyctoUI's
+    components, so in step 7 treat it like the project's other global CSS,
+    and in "Verify" check a component in the browser, not just the build.
+    Tell the user that the two can look different side by side.
 
 Before suggesting a folder, look inside it. If it already has files with
 NyctoUI's names (`button.tsx`, for example from shadcn/ui), say so and
@@ -224,6 +260,14 @@ the template's demo CSS (Vite's `index.css` contents and `App.css`). In an
 existing project, ask the user before touching their CSS; the fix is to wrap
 it in `@layer app { … }` and declare `app` in the layer order from step 5:
 `@layer reset, ui-sdk, app;`.
+
+A CSS framework the user chose to keep (step 1) follows the same rule:
+every layer it uses must be declared before StyleX's. Tailwind v4 already
+puts its CSS in the layers `theme, base, components, utilities`, so name
+them in step 5's declaration: `@layer reset, ui-sdk, theme, base,
+components, utilities;`. A framework whose CSS is unlayered (Tailwind v3,
+Bootstrap) outranks NyctoUI wherever their rules meet; tell the user, and
+check the result in the browser.
 
 ### 8. Record the setup
 
