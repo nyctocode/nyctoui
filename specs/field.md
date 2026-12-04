@@ -16,6 +16,14 @@ the control for you, so it needs no `id` or `aria-label`.
 Not for: a control laid out by hand in a toolbar (use `Label`), or a
 checkbox or switch with only a label (use `CheckboxLabel`).
 
+## Good for
+
+- Each field of a sign-up or checkout form, with its label, hint and error.
+- A settings form in an admin panel, such as workspace name and URL.
+- A custom control, like a segmented control or a color picker, that still
+  needs a label and an error.
+- An address form with native validation on required fields.
+
 ## Anatomy
 
 ```tsx
@@ -119,4 +127,13 @@ Disabled:
 
 - Do write errors that say how to fix the problem.
 - Do show errors on submit or blur, not on every keystroke.
+- Do give every field a `FieldLabel`, even when the design hides it.
+- Do use `FieldDescription` for format hints, like "At least 8 characters",
+  before people type.
 - Don't put two controls in one `Field`; each control gets its own.
+- Don't use the placeholder as the label. It disappears as soon as people
+  type.
+- Don't mark every field as required. Mark the optional ones, or the
+  required ones, whichever is fewer.
+- Don't use a field’s error for a message about the whole form, such as a
+  failed save. Put that above the form.

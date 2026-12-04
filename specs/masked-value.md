@@ -15,6 +15,14 @@ says which key was revoked.
 
 Not for: a field people type a secret into (use `PasswordInput`).
 
+## Good for
+
+- API keys and tokens in a developer settings table, showing only the
+  prefix.
+- A saved card on a billing page, showing the last four digits.
+- A bank account or IBAN in a payouts screen.
+- A webhook signing secret after it was created.
+
 ## The secret never reaches the browser
 
 The server sends only what may be shown (a key’s prefix, a card’s last
@@ -121,4 +129,12 @@ toast.success(`Revoked ${maskValue({ start: 'sk_live_', end: 'd8af', maskLength:
 
 - Do send only the readable parts from the server.
 - Do drop a revealed secret from state when it’s hidden again.
+- Do set `maskLabel` so screen readers hear something useful, such as "key
+  ending d8af".
+- Do put a copy button beside it only when the full value is safe to hand
+  over, such as just after creation.
 - Don't compute the mask from the real secret on the client.
+- Don't load the whole secret into the page and mask it with CSS. Anyone can
+  read it in the page source.
+- Don't make the mask’s length match the secret’s. It should be a picture,
+  not a hint.

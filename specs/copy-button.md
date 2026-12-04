@@ -13,6 +13,13 @@ Copy an ID, a link, a command, an API key or a code sample with one press.
 Not for: copying rich content, or a copy action whose result needs a long
 explanation (show a toast from `onCopiedChange` instead).
 
+## Good for
+
+- An API key or a webhook secret on a developer settings page.
+- A code sample in docs, at the corner of the block.
+- An invite or share link in a team settings dialog.
+- An order or tracking number on a confirmation page.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -130,4 +137,12 @@ const toast = useToast()
 
 - Do name what is copied in the `aria-label`.
 - Do show the copied state where the user pressed, not only in a toast.
+- Do put it right beside the text it copies, so it’s clear what lands on the
+  clipboard.
+- Do pass a function as `value` when the text must be read at the moment of
+  the click, like a link that includes the current filters.
+- Do handle `onCopyError`, since the clipboard can be blocked, and say so in
+  a toast.
 - Don't copy secrets silently; make it clear what was copied.
+- Don't use it as the only way to see the value. People should be able to
+  read and select the text too.

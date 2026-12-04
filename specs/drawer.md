@@ -18,6 +18,14 @@ Source: `src/components/drawer.tsx`, plus the internal helper
 
 Not for: a decision that blocks everything (use `Dialog` or `AlertDialog`).
 
+## Good for
+
+- An issue’s details sliding in beside the list in a project tool, while the
+  list stays visible.
+- Filters on a phone in a shopping app, as a bottom sheet.
+- A shopping cart that slides in from the side of a store.
+- A row inspector in an admin table, with the record’s fields and history.
+
 ## Anatomy
 
 ```tsx
@@ -152,4 +160,13 @@ const [open, setOpen] = React.useState(false)
   larger screens.
 - Do keep the list it belongs to visible beside a right drawer when there
   is room (`modal={false}`).
+- Do give every drawer a visible close, such as `DrawerCloseButton`,
+  especially when it isn’t `modal` and there’s no backdrop to click.
+- Do keep the last item’s content in place while the drawer slides out, so
+  it doesn’t go blank on the way.
+- Do set `disablePointerDismissal` when the drawer holds a form.
 - Don't put a drawer inside a drawer.
+- Don't use a drawer for a short confirmation or a two-field form. That’s a
+  dialog.
+- Don't use a drawer for content that should push the page aside. That’s a
+  resizable panel or a sidebar layout.

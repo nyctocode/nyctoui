@@ -17,6 +17,14 @@ Not for: anything people press (use a `Button`), choosing between options
 (use a segmented control), or a notice about the page (use a `Banner` or
 `Callout`).
 
+## Good for
+
+- A deploy or build list in a CI dashboard, marking runs Failed or Canceled.
+- An issue tracker row showing the label, such as Bug or Design.
+- A billing page showing an invoice as Overdue.
+- A version list in package or API docs, marking one as Latest or
+  Deprecated.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -121,5 +129,13 @@ import { Badge } from 'nyctoui/badge'
 
 - Do keep badges short: one or two words, or a number.
 - Do use `neutral` unless the badge reports a status.
+- Do badge only the states people need to notice or act on, such as Failed,
+  Overdue or Needs review. When nothing needs doing, plain text is enough.
+- Do write the status out next to any dot or icon, so it doesn’t rely on
+  color.
 - Don't make a badge the only way to act on something; it isn’t a button.
 - Don't use icons larger than 12px inside a badge.
+- Don't put a green "Active" badge on every healthy row. When every row has
+  one, none of them stands out; badge the exceptions.
+- Don't use a badge for metadata like dates, durations or counts of things.
+  Write those as secondary text.

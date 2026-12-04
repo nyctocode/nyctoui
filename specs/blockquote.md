@@ -15,6 +15,13 @@ Not for: a tip or a warning of your own (use a `Callout`), or indenting and
 highlighting text. A blockquote tells screen readers the words are someone
 else’s.
 
+## Good for
+
+- A customer quote on a landing page or a case study.
+- A quoted reply in a forum post or an email thread.
+- A pull quote in a long article in a publishing app.
+- An excerpt from a policy or a contract quoted in a help article.
+
 ## Anatomy
 
 ```tsx
@@ -99,5 +106,12 @@ typographic ones:
 ## Do and don't
 
 - Do put the attribution in `BlockquoteCaption`, outside the quote.
+- Do quote the words as they were said, and trim with an ellipsis rather
+  than rewording.
+- Do use the pull quote variant sparingly, once in an article at most, to
+  lift one line out of the text.
 - Don't use a blockquote only to indent text or to draw attention.
 - Don't quote real people or customers you can’t attribute.
+- Don't use a blockquote for your own tip or warning. That’s a callout.
+- Don't type the attribution into the quote itself, or wrap it in a
+  `<footer>`, which screen readers list as a page footer.

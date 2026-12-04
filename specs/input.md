@@ -15,6 +15,13 @@ Not for: several lines (use `Textarea`), numbers with steps (use
 `NumberInput`), passwords (use `PasswordInput`), tags (use `TagInput`), or
 picking from a list (use `Select` or `Command`).
 
+## Good for
+
+- Name and email on a sign-up form.
+- A search field at the top of a list, with a search icon.
+- A price or a URL with an addon such as "$" or "https://".
+- A share link with a Copy button attached.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -134,4 +141,12 @@ import { Field, FieldError, FieldLabel } from 'nyctoui/field'
 - Do size every control in a row the same.
 - Do use `type` (`email`, `url`, `search`, `tel`) and `autoComplete` so
   phones show the right keyboard and autofill works.
+- Do label every input. Hide the label only when the context is obvious,
+  like a search field with its icon, and keep it for screen readers.
+- Do size the input to what goes in it: narrow for a ZIP code, wide for a
+  URL.
+- Do use an `InputGroup` with an `InputAddon` for a unit or a prefix, so the
+  format is clear.
 - Don't use a placeholder as the label.
+- Don't use an input for several lines of text. Use a textarea.
+- Don't put two inputs in one input group. Give each its own field.

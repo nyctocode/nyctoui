@@ -15,6 +15,13 @@ beside an editor, an inbox beside a message, an editor above a terminal.
 Not for: the app’s main sidebar (use `SidebarLayout`, which resizes and
 collapses on its own), or a layout people never need to adjust.
 
+## Good for
+
+- A code editor with a file tree, the editor and a terminal below.
+- An email client with a mailbox list beside a reading pane.
+- A SQL tool with the query on top and results below.
+- A design tool with layers on one side and the canvas in the middle.
+
 ## Anatomy
 
 ```tsx
@@ -102,4 +109,11 @@ A grip, for a handle between two panels of the same color:
 
 - Do set a `minSize` on every panel so content never squeezes to nothing.
 - Do save with `onLayoutCommit` or `autoSaveId`, never on every change.
+- Do name every `ResizableHandle` with an `aria-label`, such as "Resize
+  terminal", when a layout has more than one.
+- Do make a side panel `collapsible` when people often want it out of the
+  way.
 - Don't put more than three panels in one group; nest instead.
+- Don't wrap panels in extra boxes to resize them. Put the content straight
+  in `ResizablePanel`.
+- Don't use resizable panels on phones. Show one panel at a time there.

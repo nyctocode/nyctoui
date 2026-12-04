@@ -14,6 +14,13 @@ reproduce, a bio.
 
 Not for: one line (use `Input`), or rich text with formatting.
 
+## Good for
+
+- A comment or a reply box in a discussion thread.
+- An issue description in a bug tracker.
+- A message to support in a help widget.
+- A product review on a store page.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -110,4 +117,10 @@ import { Field, FieldError, FieldLabel } from 'nyctoui/field'
 
 - Do use `autoResize` with a `maxRows` for comment boxes.
 - Do pick a `submitShortcut` for chat-like boxes and say which key sends.
+- Do give it a visible label, and a description or placeholder that says
+  what to write.
+- Do add a character counter when there’s a limit.
 - Don't set a fixed height in `sx`; use `rows`.
+- Don't use a textarea for a one-line value, like a name or an email.
+- Don't show an error message without also marking the field invalid, so
+  people can see which one is wrong.

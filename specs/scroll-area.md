@@ -17,6 +17,13 @@ of the platform one.
 Not for: the page itself (let the document scroll), or lists of thousands
 of rows (virtualize the content; the area doesn’t).
 
+## Good for
+
+- A long list inside a fixed-height popover or a sidebar.
+- A chat history that scrolls inside the conversation pane.
+- A wide code sample or a log that scrolls sideways.
+- A grid of templates inside a dialog.
+
 ## Anatomy
 
 ```tsx
@@ -117,4 +124,9 @@ A list as the content, with the bar always shown and no fade:
 
 - Do put padding on `ScrollAreaContent`, not the viewport.
 - Do give the area a bounded size.
+- Do pick the `orientation` from the content: vertical for lists, horizontal
+  for a wide row, both for a canvas.
+- Do set `visibility` to keep the bar showing when people need to see
+  there’s more, such as a short list that ends exactly at the edge.
 - Don't nest scroll areas on the same axis.
+- Don't hide the scrollbar with nothing else to show there’s more content.

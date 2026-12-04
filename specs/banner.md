@@ -16,6 +16,13 @@ One page-level notice, first in the page, full width: "Version 2.4 is out",
 Not for: a notice that comes and goes after an action (use a `Toast`), or
 an aside next to a piece of content (use a `Callout`).
 
+## Good for
+
+- An outage or degraded-service notice across the top of a SaaS dashboard.
+- A trial ending soon, with a link to the billing page.
+- A beta notice at the top of a new section of an app.
+- A read-only notice when someone opens a shared document they can’t edit.
+
 ## Anatomy
 
 ```tsx
@@ -141,4 +148,16 @@ the first client render agree.
 
 - Do keep it to one sentence and one link, and one banner per page.
 - Do put it first in the page, above the header.
+- Do pick the tone from the message: blue for news, yellow or orange for a
+  warning, red for a failure, green for a confirmation.
+- Do let people dismiss a release or beta notice with `BannerClose`, and
+  keep an outage or a blocked account up until it is fixed.
+- Do say the status in the words, not only the color or the icon; the icon
+  is decoration to a screen reader.
 - Don't use a banner for form errors or confirmations.
+- Don't use a banner for something that just happened, like a saved change.
+  That’s a toast.
+- Don't stack several banners. Combine related notices into one, or show the
+  most urgent and queue the rest.
+- Don't use a banner for a note about one part of the page. Put a callout
+  next to that part instead.

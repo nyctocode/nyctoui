@@ -20,6 +20,13 @@ Reach for the closest part that fits first:
 - Beside a checkbox or switch, use `CheckboxLabel`.
 - On a slider, use `SliderLabel`.
 
+## Good for
+
+- Naming a segmented control or a radio group in a hand-built settings row.
+- A label beside a switch in a preferences panel.
+- A form laid out by hand, outside the Field part.
+- Naming a slider or a color picker in an editor’s sidebar.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -102,4 +109,10 @@ Disabled, dimmed with its control:
 - Do use `FieldLabel` inside a `Field` instead.
 - Do give every control a visible label or, if there is truly no room, an
   `aria-label`.
+- Do point `htmlFor` at the control’s `id`, so a press on the label reaches
+  the control.
+- Do write the label as a noun or a short statement, like "Theme" or "Email
+  me on mentions".
 - Don't use a placeholder as the only label.
+- Don't use a label as a heading for a group of fields. Use a heading or a
+  fieldset legend.

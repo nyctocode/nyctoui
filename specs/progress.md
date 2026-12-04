@@ -16,6 +16,13 @@ Not for: a level that isn’t heading anywhere, such as storage used (use
 `Meter`), a value the user sets or seeks (use a `Slider`), or a button that
 is waiting (use its `loading` state).
 
+## Good for
+
+- A file upload or an import, with a percentage.
+- A video or podcast player’s playback bar.
+- Steps finished in an onboarding checklist, such as "3 of 5 done".
+- A long export running in the background, before its size is known.
+
 ## Anatomy
 
 ```tsx
@@ -111,4 +118,11 @@ The bar is display only; to let people seek, use a `Slider`.
 
 - Do switch from `null` to a number as soon as the amount is known.
 - Do keep the label about the task ("Uploading 3 files"), not the bar.
+- Do give the bar a `ProgressLabel` that says what’s running, even if it’s
+  visually hidden.
+- Do use `getValueLabel` when a percentage would mislead, such as "3 of 5
+  files".
 - Don't show a progress bar for a wait under a second; it flashes.
+- Don't show a progress bar for something that finishes at once.
+- Don't stack several bars for one task. Show one bar for the whole job.
+- Don't use progress for a level like storage used. That’s a meter.

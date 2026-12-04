@@ -18,6 +18,13 @@ deployments, members, API keys.
 Not for: settings rows with one control each (use `Panel`), a hierarchy
 (use `Tree`), or a layout grid.
 
+## Good for
+
+- A list of customers in a CRM, sortable by name, plan and last seen.
+- Transactions in a banking or a finance app.
+- Orders in a store admin, with selection for bulk actions.
+- Usage per project in a cloud console, with pinned totals.
+
 ## What it does and doesn’t do
 
 The parts render real table elements and own the look: density, dividers,
@@ -233,4 +240,19 @@ known height, so pass it as the estimate.
 - Do right-align numbers (`align="end"`).
 - Do show `TableEmpty` with a reason and, where it helps, a way out (“No
   customers match. Clear filters”).
+- Do pick the `density` from how people read the data: compact for scanning
+  many rows, comfortable for a few rich ones.
+- Do make a row open with a link or a button in its main cell. A click on
+  the whole row can’t be reached by keyboard.
+- Do keep IDs, emails and other long values on one line, and give their
+  columns enough width.
+- Do show the data as a list on phones when it’s read mostly there.
 - Don't put multi-line content in a cell; link to a detail view instead.
+- Don't use a table for items that don’t share the same columns. Use a list
+  or cards.
+- Don't put a status badge in every row. Use plain text and badge only the
+  exceptions.
+- Don't put a button or a filter inside the header of a sortable column; it
+  ends up inside the sort button.
+- Don't turn on every feature at once. Add sorting, pinning or selection
+  when the task needs it.

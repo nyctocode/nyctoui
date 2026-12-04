@@ -15,6 +15,14 @@ or one already sent (a message attachment, a document on an issue).
 Attachment draws a file; it doesn’t upload one. Pair it with `FileUpload`
 to take files, and drive `status` and progress from your upload code.
 
+## Good for
+
+- Files attached to a message in a chat or email composer, each with its
+  upload progress.
+- Receipts on an expense report, with a thumbnail and the file size.
+- Contracts and briefs on a project page, linking to the stored file.
+- Files sent in a support ticket thread, after the upload finished.
+
 ## Anatomy
 
 ```tsx
@@ -149,4 +157,14 @@ The whole card as a link to the file:
 - Do keep the card in place while it uploads; swap meta for progress, not
   the card for a spinner.
 - Do say why an upload failed and offer a retry.
+- Do pair it with File Upload for files someone just chose, and use it alone
+  for files already stored.
+- Do give an image an `AttachmentPreview` with a `src`, and let other files
+  show their type icon.
 - Don't put more than two actions on a card.
+- Don't expect it to upload anything. It draws the file; your app moves the
+  bytes.
+- Don't leave `AttachmentRemove` without an `aria-label` that names the
+  file, such as "Remove invoice.pdf", when several cards sit together.
+- Don't use it for a gallery of photos. A card per file is for documents and
+  a handful of images, not a camera roll.

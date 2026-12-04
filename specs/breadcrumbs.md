@@ -18,6 +18,15 @@ Not for: steps in a flow (use a stepper or headings), switching between
 sibling views (use tabs or a `SegmentedControl`), or a flat app where
 every page is one level deep.
 
+## Good for
+
+- The header of a file browser or a cloud storage app, from the drive down
+  to the current folder.
+- An admin panel several levels deep, such as Settings, Members, then one
+  member.
+- A product page in a large shop, showing the category it sits in.
+- A docs site with nested sections, above the page title.
+
 ## Anatomy
 
 ```tsx
@@ -140,4 +149,11 @@ import { DropdownLinkItem } from 'nyctoui/dropdown'
 
 - Do end the trail with the current page.
 - Do fold the middle once the trail is longer than four steps.
+- Do put the trail above the page title, so people see where they are before
+  they read.
+- Do use the same words as the pages they link to: "Settings", not
+  "Application settings page".
 - Don't use breadcrumbs as the only navigation.
+- Don't show a trail on a top-level page that has nowhere to go back to.
+- Don't let the trail grow past five steps. If the app is that deep, the
+  structure needs flattening.

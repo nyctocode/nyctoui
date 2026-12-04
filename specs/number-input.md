@@ -16,6 +16,14 @@ Not for: identifiers that happen to be digits (a phone number, a ZIP code,
 a card number: use `Input`), or a value where position matters more than
 the number (use `Slider`).
 
+## Good for
+
+- Quantity in a shopping cart or a stock adjustment form.
+- Price and discount fields in an invoicing app, formatted as currency.
+- Width, height and opacity in a design tool’s inspector, with drag to
+  scrub.
+- Guest count on a restaurant reservation.
+
 ## Anatomy
 
 ```tsx
@@ -132,4 +140,10 @@ In a `Field`, saving on commit:
 - Do set `min`, `max` and `step` whenever they exist.
 - Do use `format` for units instead of an addon when the unit is part of
   the number (currency, percent).
+- Do show the unit with `format` or beside the field, such as "%", "GB" or a
+  currency.
+- Do turn off `wheel` in a panel that scrolls, so scrolling the page doesn’t
+  change the value.
 - Don't use it for numbers people don’t do arithmetic on.
+- Don't use it for a value people pick roughly, such as volume. A slider is
+  easier.

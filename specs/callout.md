@@ -16,6 +16,13 @@ Not for: a notice about the whole page (use a `Banner`), something that
 just happened (use a `Toast`), or words quoted from someone (use a
 `Blockquote`).
 
+## Good for
+
+- A warning in a docs page before a command that deletes data.
+- A tip in a help center article, beside the step it’s about.
+- A note in a settings page explaining what a change affects.
+- A heads-up in an onboarding guide that a step needs admin rights.
+
 ## Anatomy
 
 ```tsx
@@ -111,5 +118,13 @@ paragraphs and lists you put inside it; the callout spaces itself.
 
 - Do keep one callout per screen; a page of them reads as noise.
 - Do use `neutral` for tips; save hues for status.
+- Do place it right next to the text or the control it is about.
+- Do match the tone to the message: `neutral` or blue for a note, yellow or
+  orange for a caution, red for something destructive.
+- Do give it a short `CalloutTitle` when the description runs past a couple
+  of lines, so people can skim it.
 - Don't put the only copy of a critical instruction in a callout far from
   the control it concerns.
+- Don't use a callout for a notice about the whole page or app; that’s a
+  banner above the content.
+- Don't use it to quote someone. That’s a blockquote.

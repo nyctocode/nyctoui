@@ -17,6 +17,13 @@ Not for: navigation inside running text (use a plain link), toggles that
 stay on (use a switch or checkbox), or choosing one of several options (use
 a segmented control or select).
 
+## Good for
+
+- Save and Cancel at the foot of a settings form.
+- Toolbar actions in a document editor, as small ghost buttons with icons.
+- A Delete project action on a danger zone settings card.
+- A Pay or Place order action at the end of a checkout.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -169,7 +176,17 @@ pressed state.
   `ghost`.
 - Do size every control in a row the same (`sm`, `md` or `lg`) so their
   edges line up.
+- Do name the action with a verb and its object: "Save changes", "Send
+  invite", "Delete project", never "OK" or "Click here".
+- Do set `loading` while the action runs, so people can see it’s working and
+  don’t press twice.
+- Do give an `iconOnly` button an `aria-label`, and a tooltip with the same
+  words for people who don’t know the icon.
 - Don't put a `Button` inside a link or another button; use `ButtonLink` or
   `render` instead.
 - Don't use icon sizes other than 16 inside a button (14 is fine in `sm`
   icon-only buttons).
+- Don't use `danger` for an irreversible action without asking first.
+  Confirm it in an alert dialog.
+- Don't use a button to go to another page. Use `ButtonLink`, or a link, so
+  it behaves like one.

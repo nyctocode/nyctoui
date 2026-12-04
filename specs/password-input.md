@@ -15,6 +15,13 @@ reset, an API key they paste and want to check.
 Not for: one-time codes (use an `Input` with `autoComplete="one-time-code"`),
 or a secret people only copy (show it masked with `MaskedValue`).
 
+## Good for
+
+- The password field on a sign-in page, with a show button.
+- Choosing a new password on sign-up, with a checklist of rules.
+- Changing a password in account security settings.
+- Entering a Wi-Fi or a database password in a setup flow.
+
 ## Anatomy
 
 ```tsx
@@ -133,4 +140,8 @@ In a row with an input and a button of the same size:
 
 - Do set `autoComplete` on every password field.
 - Do point the input’s `aria-describedby` at the requirements list.
+- Do show the rules with `PasswordRequirements` while people type a new
+  password, ticking each as it’s met.
+- Do keep the show toggle, so people can check what they typed on a phone.
 - Don’t block paste, and don’t change the toggle’s label between states.
+- Don't show the rules only as an error after submitting.

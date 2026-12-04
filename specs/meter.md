@@ -16,6 +16,13 @@ Not for: a task moving toward done, such as an upload or an import (use
 `Progress`; screen readers announce the two differently), or a value the
 user sets (use a `Slider`).
 
+## Good for
+
+- Storage used on an account page in a cloud drive.
+- Seats used on a team plan, on the billing page.
+- API requests used against a monthly quota in a developer console.
+- A password strength reading under a new password field.
+
 ## Anatomy
 
 ```tsx
@@ -104,5 +111,11 @@ export function Quota({ label, used, limit }: { label: string; used: number; lim
 
 - Do use `Progress` for anything that finishes.
 - Do keep the thresholds in your code, next to what the limit means.
+- Do show the value in words beside the bar, like "7.2 of 10 GB", with
+  `format` or `getValueLabel`.
+- Do let the tone turn orange or red near the limit, and say what to do
+  next, such as a link to upgrade.
 - Don't use `danger` for a level that is merely high; save it for at or over
   the limit.
+- Don't rely on the color alone to say the limit is close. Put it in the
+  text.

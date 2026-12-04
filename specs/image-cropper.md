@@ -17,6 +17,13 @@ product photo with a fixed aspect ratio.
 Not for: editing an image (filters, drawing), or showing one (use an
 `<img>` with `object-fit`).
 
+## Good for
+
+- Cropping a profile photo to a circle before upload.
+- Framing a cover image for a blog post or a store banner.
+- Trimming a product photo to a square in a marketplace listing.
+- Choosing the part of a scanned document to keep in an expense app.
+
 ## Anatomy
 
 ```tsx
@@ -140,4 +147,12 @@ when it’s replaced.
 - Do set `aspectRatio` whenever the output has a fixed shape.
 - Do save with `onCropCommit`, and crop on the client with `cropImage`
   before uploading.
+- Do use the circle `shape` for avatars, so people see how the photo will
+  look.
+- Do give the image real `alt` text, and keep the zoom and rotate controls
+  for people who can’t drag.
 - Don't upscale: set `minWidth` / `minHeight` to the output size.
+- Don't crop in the browser and throw the original away. Keep it, so people
+  can crop again.
+- Don't use a cropper when any shape is fine. Let people upload the image as
+  it is.

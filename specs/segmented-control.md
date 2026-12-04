@@ -15,6 +15,13 @@ Day / Week / Month, Light / Dark / System.
 Not for: more than five options or long labels (use a `Select`), on/off
 (use a `Switch`), or actions (use buttons).
 
+## Good for
+
+- Switching a dashboard between Day, Week and Month.
+- Choosing List or Grid view in a file browser.
+- Picking Light, Dark or System in appearance settings.
+- Choosing Monthly or Yearly billing on a pricing page.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -121,4 +128,12 @@ Beside a button of the same size:
 
 - Do keep labels to one short word each.
 - Do apply the choice immediately, as with tabs.
+- Do use it for two to five options that should all be visible at once.
+- Do give the control a label, visible or with `aria-label`, that says what
+  the options choose.
+- Do use `iconOnly` items with an `aria-label` each, and a tooltip when the
+  icon alone could be read two ways.
 - Don't mix icon-only and labelled segments in one control.
+- Don't use it for page navigation. Each segment would really be a link.
+- Don't use it for a plain on and off. That’s a switch.
+- Don't squeeze in more options than fit on a phone. Use a select.

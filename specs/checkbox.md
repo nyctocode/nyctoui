@@ -16,6 +16,14 @@ ui-sdk's Checkbox, CheckboxGroup and Label.
 Not for: a setting that applies at once (use a `Switch`), or one choice of
 several exclusive options (use a segmented control or select).
 
+## Good for
+
+- Accepting terms or opting into a newsletter on a sign-up form.
+- Choosing which columns to export from a report.
+- Selecting rows in an email inbox or a file list, with a select-all at the
+  top.
+- Picking dietary options or toppings in a food ordering app.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -153,4 +161,14 @@ const styles = stylex.create({
 
 - Do phrase the label as the positive choice ("Send weekly digest").
 - Do use a group with a parent instead of a separate "Select all" button.
+- Do give every checkbox a visible label with `CheckboxLabel`, written as
+  what happens when it’s checked.
+- Do add a description under a label that needs explaining, like what "Share
+  usage data" actually shares.
+- Do name the group for what the choices are: "Export formats" says more
+  than "Options".
 - Don't use a checkbox for an action that happens immediately.
+- Don't use checkboxes when only one option can be picked. Use a segmented
+  control or a select.
+- Don't list more than about seven choices as checkboxes. A longer set needs
+  search, such as a tag input with suggestions.

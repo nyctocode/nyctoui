@@ -15,6 +15,13 @@ design review, built from the same components the app uses.
 Not for: testing a real mobile layout (use a device or the browser’s
 device mode), or decoration with no real screen in it.
 
+## Good for
+
+- A landing page showing a mobile app built from real components.
+- Docs or a design review showing how a screen looks on a phone.
+- A preview of a mobile email or a push notification in a marketing tool.
+- An onboarding tour that walks through a mobile flow step by step.
+
 ## Anatomy
 
 ```tsx
@@ -119,4 +126,10 @@ With the `Keyboard` docked to the bottom edge, as the system keyboard is:
 
 - Do build the screen from real components, at real sizes.
 - Do set a width rather than scaling with `transform`.
+- Do leave room for the status bar and the home indicator, as a real app
+  would.
 - Don't put fake system UI on the screen beyond the status bar.
+- Don't use it to frame a screenshot. Put a real image in an image element
+  instead.
+- Don't put content people must use inside it. It’s a picture of a phone,
+  not a place to do work.

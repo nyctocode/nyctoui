@@ -15,6 +15,14 @@ bio, a commit subject, a word-limited summary.
 Not for: a hard limit nobody needs to see (a native `maxLength` alone is
 enough).
 
+## Good for
+
+- A post composer in a social app, counting toward the character limit.
+- A bio or profile description field with a word limit.
+- A product description in a marketplace listing form.
+- An SMS or push notification editor in a marketing tool, where length
+  decides the cost.
+
 ## Parts and props
 
 | Export | Description |
@@ -138,5 +146,15 @@ Outside a `Field`, pass the text and link the counter yourself:
 
 - Do put it on the same row as the description, at the end.
 - Do keep `max` and any `maxLength` in one constant so they can’t drift.
+- Do put it inside the `Field` of the control it counts, so it reads the
+  field as people type.
+- Do set `warnAt` so the counter turns before the limit, while there’s still
+  room to edit.
+- Do count words with `mode` when the limit is in words, as for an abstract
+  or an essay answer.
+- Do let text run past `max` and show the error, so people can paste and
+  then trim.
 - Don't show a counter on fields without a real limit unless the count
   itself is useful.
+- Don't cut people off at the limit with `maxLength` and a counter that
+  never warns them.

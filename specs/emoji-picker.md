@@ -17,6 +17,13 @@ page or a project.
 Not for: choosing among a few fixed reactions (show them as buttons), or
 icons that carry meaning in the interface (use Tabler icons).
 
+## Good for
+
+- Reactions on a message in a team chat app.
+- Inserting an emoji into a comment or a post composer.
+- Choosing a page or channel icon in a notes or chat app.
+- Adding a status emoji to a user profile.
+
 ## Anatomy
 
 With no children the picker renders all its parts:
@@ -155,4 +162,11 @@ the system font has none (Windows).
 
 - Do preload on hover or focus of the trigger.
 - Do close the popover on a pick unless Shift is held.
+- Do open it from a button beside the field or the message, in a popover or
+  a submenu.
+- Do keep the search field first, since most people type a word rather than
+  scroll.
+- Do pass `recents` so the emoji people use most are at the top.
+- Do insert at the caret and give focus back to the field after a pick.
 - Don't wrap it in a padded container; it draws its own insets.
+- Don't leave it always open on a page where emoji are an occasional extra.

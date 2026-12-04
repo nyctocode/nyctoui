@@ -15,6 +15,14 @@ chart series, a theme editor.
 Not for: choosing among a handful of named statuses (use a `Select`), or
 editing a design token system (that needs more than one color at a time).
 
+## Good for
+
+- Choosing a brand color in a website builder’s theme settings.
+- Setting a label or tag color in a project management tool, from a few
+  presets.
+- Picking fill and stroke in a design or diagram editor.
+- Choosing a calendar’s color in a calendar app.
+
 ## Anatomy
 
 Every part is optional and edits the same color; use the ones the job
@@ -145,5 +153,13 @@ import { ColorPickerSwatchItem, ColorPickerSwatches } from 'nyctoui/color-picker
 
 - Do save with `onValueCommit`, not on every drag step.
 - Do offer presets when most people should pick from a palette.
+- Do use only the parts the job needs: presets alone for tag colors, the
+  area and sliders for a design tool.
+- Do pick the `format` your app stores, such as hex for a theme file or
+  OKLCH for design tokens, so the value doesn’t need converting.
 - Don't use color alone to carry meaning the picker’s user has to read
   back later; pair it with a name.
+- Don't give people a full picker when a handful of named colors would do.
+  Free choice leads to unreadable labels.
+- Don't rely on the swatch alone to say which color is chosen; show its
+  value or name too.

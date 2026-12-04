@@ -17,6 +17,15 @@ Not for: data people sort or compare across columns (use `Table`), or a
 single block of content with no rows (a `PanelContent` works, but a plain
 card may be simpler).
 
+## Good for
+
+- An account settings page, with one panel each for Profile, Security and
+  Notifications.
+- A project’s danger zone, with Transfer and Delete rows.
+- A list of connected integrations, each row with its status and a Manage
+  button.
+- A billing summary card with plan, renewal date and a change button.
+
 ## Anatomy
 
 ```tsx
@@ -139,4 +148,12 @@ Add a hover fill to link rows through `sx` (`backgroundColor: { default:
 
 - Do keep one control or a small action group per row.
 - Do put destructive rows last, with the danger button at the end.
+- Do give each panel a `PanelTitle` that names one group of settings.
+- Do write each row’s title as what it controls, and put any detail in
+  `PanelItemDescription`.
+- Do check the panel at a narrow width; rows stack when the card gets
+  narrow.
 - Don't nest panels.
+- Don't use a panel to frame every part of a page. Headings and space can
+  group things without a border.
+- Don't mix unrelated settings in one panel because they fit.

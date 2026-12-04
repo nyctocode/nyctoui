@@ -18,6 +18,13 @@ behavior, not a ui-sdk component.
 Not for: replacing the system keyboard on a real phone or desktop, where
 people already have one.
 
+## Good for
+
+- A kiosk or a point-of-sale screen with no physical keyboard.
+- A PIN or amount entry screen, using the number keypad.
+- Showing a mobile app’s typing flow inside a Phone frame on a landing page.
+- A tablet check-in app where the system keyboard would cover the form.
+
 ## Props
 
 `Keyboard` renders a `<div role="group">` of `<button>` keys and takes
@@ -120,4 +127,8 @@ Keys without a field, for a game or a kiosk:
 
 - Do set `inputMode="none"` and `enterKeyHint` on the fields it types into.
 - Do dock it to the bottom of a `Drawer` or a `Phone` screen.
+- Do use a keypad `layout`, such as `number` or `decimal`, for a PIN or an
+  amount.
 - Don't use `type="number"` inputs with it.
+- Don't use it on a normal website people visit on their own phones. Their
+  system keyboard is better.

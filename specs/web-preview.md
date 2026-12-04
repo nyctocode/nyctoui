@@ -16,6 +16,13 @@ preview, a link in a chat, a generated site.
 Not for: content you control (render it directly), or pages you need to
 script (a frame can’t reach across origins).
 
+## Good for
+
+- A live preview of a site in a website builder or a CMS.
+- Bookmarks or links in a read-later app, opened in place.
+- A deploy preview in a CI dashboard.
+- A preview of an app built by an AI agent, beside the chat.
+
 ## Anatomy
 
 ```tsx
@@ -137,5 +144,10 @@ answer as `blocked`.
 
 - Do probe embeddability on the server and pass `blocked`.
 - Do give every frame a `title` naming the page.
+- Do give the root a height; the frame fills what the toolbar leaves.
+- Do keep an Open button, so people can always see the page in a real tab.
+- Do set `sandbox` to the least the page needs, especially for pages you
+  don’t control.
 - Don't frame pages that need the user’s login on another site; open them
   in a new tab.
+- Don't hide the address. People should know which page they’re looking at.

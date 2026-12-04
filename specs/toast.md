@@ -17,6 +17,13 @@ Not for: errors in a form (show them next to the field with `Field`),
 something people must act on before continuing (use `Dialog`), or a
 lasting state of a page (use `Banner` or `Callout`).
 
+## Good for
+
+- "Message sent" after sending an email.
+- "Moved to trash" with an Undo action in a file manager.
+- An export that runs in the background, from loading to done.
+- A failed sync in a notes app, with a Retry action.
+
 ## Setup
 
 Put one `Toaster` near the root of the app to draw the stack:
@@ -194,4 +201,15 @@ import { Toast, ToastCloseButton, ToastDescription, ToastIcon, ToastProvider, To
 - Do keep the title to a few words and the description to one sentence.
 - Do give destructive actions an Undo instead of a confirmation, where you
   can.
+- Do keep the message short: what happened, in a few words, like "Changes
+  saved".
+- Do add an Undo `action` for actions that can be reversed, and give it a
+  longer `duration` so there’s time to use it.
+- Do use `promise` for work that takes a moment, so one toast goes from
+  loading to done or failed.
 - Don't show more than one toast for one action; use `id` or `update`.
+- Don't use a toast for an error that blocks people. Show it on the page,
+  where it stays.
+- Don't show form validation errors in a toast. Put them on the fields.
+- Don't put long text in a toast. It closes on its own before people finish
+  reading.

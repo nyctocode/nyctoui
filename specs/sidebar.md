@@ -22,6 +22,16 @@ Not for: a panel of details for the current item that isn’t navigation
 (a `ResizablePanel` or a `Drawer` is simpler), or a short menu (use
 `Dropdown`).
 
+## Good for
+
+- The main navigation of a SaaS app, with groups like Workspace and
+  Projects.
+- Mailboxes and labels in an email client.
+- Channels and direct messages in a team chat app.
+- A docs site’s page list, like this one.
+- The frame of a SaaS app: navigation on the left, the page on the right.
+- An admin console that turns its navigation into a drawer on phones.
+
 ## Anatomy
 
 ```tsx
@@ -203,5 +213,24 @@ function SidebarShortcut() {
 
 - Do give the sidebar an `aria-label` and the layout a bounded height.
 - Do put the page’s title or breadcrumbs in `SidebarLayoutHeader`.
+- Do group rows under `SidebarGroupLabel` headings so people can scan for
+  where they’re going.
+- Do mark the current page with `active`, which also sets `aria-current` for
+  screen readers.
+- Do keep labels short, one or two words, so they fit without truncating.
+- Do keep row actions, like a "More" button, for actions on that row.
+- Do save the sidebar’s width with `autoSaveId`, so it stays as people left
+  it.
+- Do start the page’s own heading inside the content, as its first heading.
+- Do check the narrow layout, where the sidebar becomes a drawer, at a phone
+  width.
 - Don't hide the only way to reach an action in `SidebarItemActions`;
   it is hidden until hover on pointer devices.
+- Don't repeat the app’s name and logo in the sidebar header when a top bar
+  already shows them.
+- Don't use sidebar rows to filter the content on the page. Use a segmented
+  control or filter buttons.
+- Don't put a sidebar layout inside another one. It’s the outer frame of the
+  page.
+- Don't use a sidebar layout for a two-column area inside a page. That’s
+  resizable panels or plain layout.

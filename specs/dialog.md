@@ -19,6 +19,13 @@ Not for: a short form tied to a button (use a `Popover`), details beside a
 list (use a `Drawer`), or a confirmation of something that already
 happened (use a `Toast`).
 
+## Good for
+
+- Confirming "Delete workspace" in an admin tool, with an alert dialog.
+- Creating a new project or inviting a teammate from a short form.
+- Reading terms or release notes without leaving the page.
+- Editing one record’s details from a table in a CRM.
+
 ## Anatomy
 
 ```tsx
@@ -179,4 +186,18 @@ const [open, setOpen] = React.useState(false)
 - Do phrase an alert’s title as the question and its buttons as the
   outcomes ("Delete", not "OK").
 - Do put the primary action last in the footer.
+- Do give every dialog a `DialogTitle` that says what it’s for, like "Invite
+  teammates".
+- Do use an `AlertDialog` for destructive actions, and label the button with
+  what happens: "Delete project", not "OK".
+- Do say what will happen in the description of a confirmation, so people
+  know the cost before they agree.
+- Do set `disablePointerDismissal` on a form, so a stray click outside
+  doesn’t throw away what was typed.
+- Do keep the dialog open until the action finishes, with the button in its
+  `loading` state, then close it.
 - Don't open a dialog on page load or stack more than two.
+- Don't open a dialog for a message that could be a toast or a line on the
+  page.
+- Don't grow a dialog into a whole page of content. If it needs to scroll a
+  lot, give it its own page.

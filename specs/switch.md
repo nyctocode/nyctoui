@@ -15,6 +15,13 @@ mode.
 Not for: a choice saved later with a form (use a `Checkbox`), or picking
 one of several options (use a segmented control or select).
 
+## Good for
+
+- Turning notifications on or off in app settings.
+- Enabling two-factor sign-in on a security page.
+- Turning a feature flag on for a team in an admin console.
+- Turning dark mode or autoplay on in a media app.
+
 ## Parts
 
 | Export | Renders | Notes |
@@ -114,4 +121,8 @@ const [enabled, setEnabled] = React.useState(false)
 
 - Do apply the change immediately; a switch that waits for Save is a
   checkbox.
+- Do label it with the setting, like "Email me on mentions", so on and off
+  both make sense.
+- Do show the result straight away, and undo the switch if saving fails.
 - Don't write "On"/"Off" or change the label with the state.
+- Don't use a switch for more than two states. Use a segmented control.

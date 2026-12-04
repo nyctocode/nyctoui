@@ -19,6 +19,14 @@ Built on ui-sdk's Command (`@ui-sdk/react/command`) and Dialog.
 Not for: a short list of actions on a trigger (use `Dropdown`), or one
 value in a form (use `Select`, `searchable` for a few dozen).
 
+## Good for
+
+- A ⌘ K palette in a project tool for jumping to any issue, page or setting.
+- Quick actions in a code editor or a design tool, searchable by name.
+- A "Move to" or "Assign to" picker inside a menu, filtering a long list of
+  people or folders.
+- An admin console’s search across users, teams and billing accounts.
+
 ## Anatomy
 
 ```tsx
@@ -219,4 +227,15 @@ another way, or wrap `defaultFilter` to boost recent items.
 
 - Do write item labels as verbs or destinations (“New issue”, “Settings”).
 - Do add `keywords` for synonyms people search for.
+- Do show useful items before anything is typed, such as recent pages or
+  common actions.
+- Do group results under labels like Pages, Actions and People so they scan
+  quickly.
+- Do show each command’s shortcut with `CommandShortcut`, so people learn to
+  skip the palette next time.
 - Don't put more than one palette shortcut on a page.
+- Don't use a command palette for a short fixed list. A dropdown or a select
+  is easier to find.
+- Don't make it the only way to reach an action. People who don’t know the
+  shortcut need a visible route.
+- Don't put buttons or links inside an item. Each row is one option.

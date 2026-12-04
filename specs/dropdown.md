@@ -16,6 +16,14 @@ Not for: choosing a value in a form (use a select), searching a long list
 (use a command palette or combobox), or a panel with text fields (use a
 popover; inside a menu, arrow keys move between items).
 
+## Good for
+
+- A row’s "More" menu in a file list, with Rename, Move and Delete.
+- An account menu in an app header, with profile, settings and sign out.
+- View options in a table toolbar, with checkbox items for visible columns
+  and radio items for sort order.
+- A "Share" menu with a submenu of people or channels.
+
 ## Anatomy
 
 ```tsx
@@ -208,5 +216,14 @@ A submenu:
 - Do put destructive actions last, after a separator, with
   `variant="danger"`.
 - Do use `DropdownShortcut` for shortcut hints, not for extra description.
+- Do write each item as a short action: "Rename", "Duplicate", "Move to…".
+- Do group related items with `DropdownGroup` and `DropdownSeparator` once
+  the menu passes a handful of items, and keep destructive ones at the end.
+- Do keep the main actions out of the menu, on visible buttons; the menu is
+  for the rest.
 - Don't put inputs or other focusable controls inside items; use a popover.
 - Don't nest submenus more than one level deep.
+- Don't use a dropdown for site navigation. Use links in a sidebar or a
+  header.
+- Don't put more than ten or twelve items in one menu without groups.
+- Don't use a dropdown to choose a form value. That’s a select.

@@ -16,6 +16,14 @@ paragraph.
 Not for: a set of sections where opening one may close another (use
 `Accordion`), or content that floats over the page (use a `Popover`).
 
+## Good for
+
+- A section of a sidebar, like Projects or Favorites, that folds away.
+- Advanced options under a simple form, such as proxy settings in a network
+  dialog.
+- A long stack trace or log under an error message in a developer tool.
+- Replies folded under a comment in a discussion thread.
+
 ## Anatomy
 
 ```tsx
@@ -123,4 +131,13 @@ Findable by the browser’s page search while closed:
 - Do use `variant="header"` for groups in a list and `subtle` for sidebar
   sections.
 - Do use `hiddenUntilFound` for help text people may search for.
+- Do give the trigger words that say what’s inside, and add hidden text when
+  a custom trigger is only an icon.
+- Do start it open with `defaultOpen` when people usually need what’s
+  inside.
 - Don't hide primary actions in a closed panel.
+- Don't hide what people need to finish a task. Folded content is easy to
+  miss.
+- Don't nest collapsibles more than two levels deep.
+- Don't use several collapsibles for a set of sections that should open one
+  at a time. That’s an accordion.

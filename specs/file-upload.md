@@ -16,6 +16,13 @@ FileUpload holds the files and checks them; it doesn’t send them anywhere.
 The drop zone is its empty state. It shows no file details of its own: draw
 each file with an `Attachment`, which shows name, size, progress and errors.
 
+## Good for
+
+- Attaching files to a message or a support ticket.
+- Uploading a profile photo or a company logo in settings.
+- Importing a CSV of contacts into a CRM.
+- Adding receipts to an expense report, with a drop zone.
+
 ## Anatomy
 
 ```tsx
@@ -182,4 +189,13 @@ A button alone; without `multiple`, a new file replaces the one held:
 
 - Do say what’s accepted in `FileUploadDescription`.
 - Do show rejected files with the reason, as `Attachment status="error"`.
+- Do set `accept` to the file types that work, so the system picker shows
+  only those.
+- Do set `maxSize` and `maxFiles`, and say the limits in
+  `FileUploadDescription`.
+- Do show each chosen file as an attachment with its progress and a remove
+  button.
 - Don't upload inside `onValueChange` without showing progress.
+- Don't leave out the drop zone when there’s room for it. Dragging files in
+  is what people try first.
+- Don't use it for one short text value. An input is enough.

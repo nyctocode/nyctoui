@@ -16,6 +16,14 @@ Not for: a list of actions or choices (use a `Dropdown` or `Select`), a
 label on hover (use a `Tooltip`), or a task that needs the user’s full
 attention (use a `Dialog`).
 
+## Good for
+
+- A Share popover with a link and a Copy button.
+- A quick filter form above a table, such as a date range and a status.
+- An info icon beside a metric in a dashboard, explaining how it’s worked
+  out.
+- A "Snooze until" picker in an email client.
+
 ## Anatomy
 
 ```tsx
@@ -151,4 +159,10 @@ import { IconInfoCircle } from '@tabler/icons-react'
 
 - Do give every popover a `PopoverTitle`, even a short one.
 - Do use `initialFocus` to land on the first field of a form.
+- Do keep a popover to one small task or one piece of information.
+- Do give it a clear way to close: a click outside, Escape, and a
+  `PopoverClose` button when it holds a form.
+- Do use `openOnHover` for an info icon, so it opens on hover and still
+  opens on tap.
 - Don't nest popovers, or put a long form in one; use a `Dialog`.
+- Don't use a popover to pick from a list. That’s a select or a dropdown.

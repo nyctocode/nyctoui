@@ -16,6 +16,13 @@ Not for: exact numbers people type (use `NumberInput`, or pair the slider
 with inputs as the price filter below does), or showing progress (use
 `Progress`).
 
+## Good for
+
+- A price range filter in a shop, with a histogram of prices above it.
+- Volume or brightness in a media or smart home app.
+- Brush size or opacity in a drawing app.
+- A loan amount or a term in a finance calculator.
+
 ## Anatomy
 
 ```tsx
@@ -151,5 +158,11 @@ const sizes = ['XS', 'S', 'M', 'L', 'XL']
 - Do show the value (`SliderValue`) or an input next to it when the exact
   number matters.
 - Do use `onValueCommit`, not `onValueChange`, to save or fetch.
+- Do label every slider, even when the label is visually hidden.
+- Do show the value with units, like "$50" or "75%", using `format` and
+  `SliderValue`.
 - Don't use a slider for a range with only two or three values; use a
   segmented control.
+- Don't use a slider for precise entry, like a price to the cent.
+- Don't set a `step` so large that only a few positions are left. Show those
+  as segments instead.

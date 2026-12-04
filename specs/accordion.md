@@ -15,6 +15,16 @@ settings, an outline.
 Not for: a single section on its own (use `Collapsible`), or navigation
 between views (use tabs or a sidebar).
 
+## Good for
+
+- An FAQ on a pricing page, where each question opens its answer.
+- Grouped settings in a mobile app, such as Notifications, Privacy and
+  Storage, where only one group is open at a time.
+- Order details in a shop’s account area: shipping, payment and items, each
+  folded under its own heading.
+- A course outline in a learning app, with lessons listed under each
+  chapter.
+
 ## Anatomy
 
 ```tsx
@@ -122,4 +132,14 @@ A disabled item:
 
 - Do phrase triggers as the question or the section name.
 - Do pick `level` so the headings fit the page outline.
+- Do leave `multiple` off for FAQs and settings, where one open section is
+  easier to follow. Turn it on when people compare sections side by side.
+- Do open the section most people need with `defaultValue`, so the page
+  doesn’t start as a wall of closed rows.
+- Do use `variant="card"` or the plain dividers, not both plus a card of
+  your own around each item.
 - Don't nest accordions.
+- Don't hide something people must read or fill in to finish a task, such as
+  a required field or a price change. Show it.
+- Don't fold a single short paragraph. A section that takes one line to show
+  doesn’t need a trigger.

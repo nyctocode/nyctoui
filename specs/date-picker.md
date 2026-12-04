@@ -17,6 +17,14 @@ Not for: a calendar that should always be visible (use `Calendar`), or
 dates far in the past people type faster than they browse (a birthday:
 an `Input` with `autoComplete="bday"` is enough).
 
+## Good for
+
+- A due date on a task in a project tool.
+- Check-in and check-out on a hotel or rental booking form.
+- A report’s date range in an analytics dashboard, with presets like Last 7
+  days.
+- An appointment date in a clinic’s booking flow.
+
 ## Anatomy
 
 ```tsx
@@ -173,4 +181,13 @@ button, and control `open` to close it once a date is picked.
 - Do give every input a name (`aria-label` or a `Field`), including the
   end input of a range.
 - Do add a `DatePickerHint` when the expected format isn’t obvious.
+- Do set `min`, `max` and `unavailable` to the dates that make sense, so
+  wrong ones can’t be chosen.
+- Do add `DatePickerPresets` for ranges people pick again and again, such as
+  Last 30 days or This quarter.
+- Do add `DatePickerClear` when the date is optional.
 - Don't block typing; people type dates faster than they click.
+- Don't use a range picker when only one date is needed.
+- Don't use a date picker for text that isn’t a calendar date, like a card’s
+  expiry month.
+- Don't hide the label unless the context makes the date’s purpose obvious.

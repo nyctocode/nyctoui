@@ -17,6 +17,14 @@ Not for: a date field in a form (use `DatePicker`, which opens this in a
 popup), dates people know by heart and type (a birthday: use an `Input`),
 or showing activity over a year (use `Heatmap`).
 
+## Good for
+
+- A booking page for a hotel or a rental, picking check-in and check-out
+  with the nightly price under each day.
+- A flight search showing the cheapest fare for each date.
+- A time-off request in an HR tool, choosing a range of workdays.
+- A scheduling app, picking the day before choosing a time slot.
+
 ## Values
 
 Values are ISO date strings such as `2026-12-14`, with no time or time
@@ -166,4 +174,11 @@ Saying why a day can’t be picked:
 
 - Do set `min` and `max` when the valid window is known.
 - Do explain disabled days with `tooltip` when the reason isn’t obvious.
+- Do use `mode="range"` for anything with a start and an end, such as a stay
+  or a leave request, and `minDays` or `maxDays` for length rules.
+- Do show two `months` when ranges often cross from one month into the next.
 - Don't put more than a short number or word in a `CalendarDayHint`.
+- Don't use a calendar for a birth date or any date far from today. Typing
+  it is faster; use a date field.
+- Don't block out long stretches of days with no reason given. People think
+  the calendar is broken.

@@ -14,6 +14,13 @@ in a sentence of help text.
 Not for: binding the shortcut. `Kbd` only draws it; listen for the key
 yourself.
 
+## Good for
+
+- Shortcuts beside items in an app’s menus.
+- A "⌘ K" hint inside a search field in a header.
+- A keyboard shortcuts help sheet in a productivity app.
+- Instructions in docs, such as "Press Enter to send".
+
 ## Anatomy
 
 ```tsx
@@ -153,5 +160,11 @@ In a ghost or secondary button, after the label:
 - Do use one `Kbd` per key, grouped in a `KbdGroup`.
 - Do write platform-appropriate keys (⌘ on macOS, Ctrl elsewhere) yourself;
   `Kbd` doesn’t detect the platform.
+- Do show shortcuts right next to the action they trigger: in a menu item, a
+  tooltip or a sentence.
 - Don't put a `Kbd` in a `primary` or `danger` button; its colors are for
   light fills.
+- Don't make a shortcut the only way to find an action. It speeds up a
+  visible control; it doesn’t replace one.
+- Don't expect `Kbd` to listen for the keys. It only draws them; handle the
+  shortcut in your own code.

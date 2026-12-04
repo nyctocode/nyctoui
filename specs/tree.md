@@ -17,6 +17,13 @@ Not for: a flat list of links (use `Sidebar` items), a hierarchy shown as
 data with columns (use `Table`), or two levels that never change (use
 `Accordion` or sidebar groups).
 
+## Good for
+
+- A file tree in a code editor or a cloud drive.
+- Pages and subpages in a notes or a wiki app, with drag to reorder.
+- A folder list in an email client.
+- Categories and subcategories in a store admin.
+
 ## Anatomy
 
 ```tsx
@@ -162,4 +169,10 @@ function renderItem(item: Item) {
 - Do control `expanded` when the open state should follow the route or be
   saved.
 - Do set `droppable={false}` on leaves that can’t hold children.
+- Do give each item a clear label and an icon that shows its type, such as
+  folder or file.
+- Do open the branches people need first with `defaultExpanded`.
+- Do check moves in `canMove`, so items can only be dropped where they
+  belong.
 - Don't nest more than four or five levels in a sidebar.
+- Don't use a tree for a flat list. Use a sidebar or a list.

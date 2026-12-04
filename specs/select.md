@@ -17,6 +17,13 @@ Not for: actions (use a `Dropdown`), two to five options always visible
 people search more than browse (use `Command`; a `searchable` select works
 for a few dozen items).
 
+## Good for
+
+- Country or time zone on a profile form, with search.
+- A role picker when inviting a teammate: Admin, Member, Viewer.
+- Sort order in a list toolbar.
+- Choosing a currency or a language in settings.
+
 ## Anatomy
 
 ```tsx
@@ -158,5 +165,13 @@ With a visible label:
 
 - Do pass `items` so the trigger shows the label on first render.
 - Do order options in a way people expect (alphabetical, or by frequency).
+- Do give the select a visible label.
+- Do write a placeholder that hints at the choice, like "Choose a time
+  zone", not "Select…".
+- Do group options with `SelectGroup` and `SelectLabel` when the list passes
+  eight or so.
+- Do turn on `searchable` for long lists such as countries.
 - Don't use a select for fewer than three options; use a segmented control
   or switch.
+- Don't use a select for actions. That’s a dropdown.
+- Don't use a select for yes or no. That’s a switch or a checkbox.

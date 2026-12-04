@@ -15,6 +15,13 @@ shortcut: "Archive E", "Bold ⌘ B".
 Not for: anything people need to read (it never opens on touch, and screen
 readers don’t rely on it; use a `Popover`), or interactive content.
 
+## Good for
+
+- Naming icon buttons in an editor toolbar, with their shortcuts.
+- The full name of a truncated row in a sidebar.
+- Exact time on a relative date such as "2h ago" in a feed.
+- The name of a collaborator’s avatar in a document header.
+
 ## Anatomy
 
 The shorthand covers most uses:
@@ -129,6 +136,13 @@ import { Tooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from 'nyctou
 
 - Do keep it to a few words and a shortcut.
 - Do wrap toolbars, or the whole app, in one `TooltipProvider`.
+- Do add a tooltip to every icon-only button, with the same words as its
+  `aria-label`.
+- Do show the shortcut with the `shortcut` prop, so people can learn it.
 - Don't put a tooltip on a control whose visible text already says the
   same thing.
 - Don't put links or buttons inside a tooltip.
+- Don't put anything people need to read to finish a task in a tooltip. It
+  never opens on touch.
+- Don't use a tooltip to explain why a control is disabled. Write the reason
+  next to it.

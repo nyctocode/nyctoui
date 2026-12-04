@@ -16,6 +16,13 @@ invite, allowed domains. With or without a list of suggestions.
 Not for: one value from a fixed list (use `Select`), a few options always
 visible (use checkboxes), or mentions inside free text.
 
+## Good for
+
+- Adding labels to an issue or a blog post.
+- Inviting several people by email in team settings, pasting a list at once.
+- Picking skills on a job application or a profile.
+- Adding keywords to a product listing in a marketplace.
+
 ## Anatomy
 
 ```tsx
@@ -124,4 +131,10 @@ Without a `Field`, name the input:
   they make sense.
 - Do set `delimiters` to match what people paste (commas, spaces, new
   lines).
+- Do write a placeholder that says what to add, like "Add labels…" or "Email
+  addresses".
+- Do set `maxSelected` when the number is limited, like five reviewers.
 - Don't use it for a single value.
+- Don't color each tag differently. Keep the default look so the set reads
+  as one.
+- Don't hide the label; people need to know what the tags are for.

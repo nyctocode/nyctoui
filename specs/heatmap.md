@@ -16,6 +16,13 @@ and hour, incidents per week of a cycle.
 Not for: exact values people compare (use `Table` or a chart), a single
 trend (a chart reads better), or picking a date (use `Calendar`).
 
+## Good for
+
+- A contribution graph of commits or activity over a year on a profile page.
+- Deploys or incidents by weekday and hour in an ops dashboard.
+- Bookings by day and time slot in a restaurant or a gym app.
+- Habit or workout streaks in a fitness tracker.
+
 ## Anatomy
 
 ```tsx
@@ -135,5 +142,10 @@ import { HeatmapGrid, HeatmapLegend } from 'nyctoui/heatmap'
 
 - Do write a `label` that says the value and what it counts.
 - Do set `max` or `thresholds` when one outlier would wash out the rest.
+- Do give the grid an `aria-label` that says what it counts, such as
+  "Deploys by weekday and hour".
+- Do show a `HeatmapLegend` so people can read what each shade means.
 - Don't rely on color alone for something people must read exactly;
   link to the numbers.
+- Don't label every row and column on a dense grid; skip some so the labels
+  don’t crowd the cells.
