@@ -198,6 +198,10 @@ export default defineConfig({
     stylex.vite({ useCSSLayers: true }),
     react(),
   ],
+  server: {
+    // Compile the tokens before any component. Use your styles folder.
+    warmup: { clientFiles: ['./src/styles/tokens.stylex.ts'] },
+  },
 })
 ```
 
@@ -208,6 +212,17 @@ config is typechecked with `"moduleResolution": "bundler"` instead, write
 
 `useCSSLayers: true` is required: the layer order in step 5 assumes StyleX
 writes its rules into layers.
+
+`server.warmup` is required too, with the path of `tokens.stylex.ts` in the
+styles folder from step 1 (step 6 puts the file there). In dev, StyleX
+serves the CSS of whatever files have been compiled so far. Components take
+their media queries from the tokens file, so if the browser asks for the CSS
+after a component is compiled but before the tokens are, the CSS is invalid
+and Vite covers the page with an `Invalid empty selector` error until the
+next reload. It only happens on some first loads, so one clean load doesn't
+prove the setting is there. Builds aren't affected. Don't use StyleX's
+`lightningcssOptions: { errorRecovery: true }` instead: it also hides real
+CSS errors in the build.
 
 ### 4. Set the browser targets
 
@@ -360,7 +375,8 @@ the arrow keys.
 ## Add a component
 
 1. **Read `nyctoui.json`.** No file means the project isn't set up yet: run
-   set up first.
+   set up first. If its `version` is older than the registry's, check the
+   setup changes in "Updating".
 2. **Look it up.** Find the component in `registry.json` under `components`.
    Users name components loosely ("a dropdown menu", "date input"); match on
    the title and description. The entry gives:
@@ -447,7 +463,9 @@ quietly: a component can render with no styles at all and no error.
    computed style. A Button is a pill: 32px tall, `border-radius: 9999px`,
    14px text at weight 500. A transparent, square button means the reset is
    outranking StyleX (recheck step 5) or StyleX's CSS isn't loading
-   (recheck step 3). If you have no browser, ask the user to look.
+   (recheck step 3). An `Invalid empty selector` overlay means
+   `server.warmup` is missing or its path is wrong (recheck step 3). If you
+   have no browser, ask the user to look.
 
 Then tell the user what you set up or added, which folders you used, and
 anything you didn't do (for example, CSS of theirs you left untouched).
@@ -469,6 +487,15 @@ a copy wholesale. Then update the versions in `nyctoui.json`.
 `tokens.stylex.ts` is updated the same way, and always carries the step 6
 edits: take the new release's file, set `TINT` to `tint` from
 `nyctoui.json`, and delete the tints section unless `allTints` is true.
+
+**Setup steps can change too**, and updating components doesn't repeat set
+up. Compare the top-level `version` in `nyctoui.json` with this table, apply
+every row newer than it, then set `version` to the registry's version.
+Do this when adding a component to an older project as well.
+
+| Since | Change to make | Why |
+|---|---|---|
+| `0.1.0-beta.8` | Vite only: add `server.warmup` with the path of the project's `tokens.stylex.ts` to `vite.config.ts`, as in step 3. Merge it into an existing `server` block. | Stops the `Invalid empty selector` overlay on some first loads in dev. |
 
 To change the tint later, set `TINT` to the new one and update `tint` in
 `nyctoui.json`. To go from one tint to all, copy the tints section from the
