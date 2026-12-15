@@ -50,6 +50,7 @@ Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, pro
 - [Phone](https://r.nyctoui.dev/specs/phone.md): An iPhone drawn to scale, with a screen for real content.
 - [Popover](https://r.nyctoui.dev/specs/popover.md): Panel anchored to a button, for a short form or details.
 - [Progress](https://r.nyctoui.dev/specs/progress.md): How far a task has got, or that it is still running.
+- [Receipt](https://r.nyctoui.dev/specs/receipt.md): Till receipt with items, a total and a cut paper edge.
 - [Resizable](https://r.nyctoui.dev/specs/resizable.md): Panels resized by dragging the line between them.
 - [Scroll Area](https://r.nyctoui.dev/specs/scroll-area.md): Native scrolling with a thin bar that slides in on hover.
 - [Segmented Control](https://r.nyctoui.dev/specs/segmented-control.md): Picks one of a few options from a row of segments.

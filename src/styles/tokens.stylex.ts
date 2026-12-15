@@ -436,6 +436,10 @@ export const shadows = stylex.defineVars({
   // A 1px ring plus a short drop, so a light knob reads on a light track.
   knob: '0px 0px 0px 1px light-dark(oklch(0 0 0 / 0.08), oklch(0 0 0 / 0.3)), 0px 1px 3px 0px light-dark(oklch(0 0 0 / 0.16), oklch(0 0 0 / 0.5))',
   card: '0px 0px 0px 1px light-dark(oklch(0 0 0 / 0.06), oklch(1 0 0 / 0.06)), 0px 1px 1px 0px light-dark(oklch(0 0 0 / 0.03), oklch(0 0 0 / 0.3))',
+  // The lift of `card` as a filter, for a shape a box shadow can't follow:
+  // the cut edge of a Receipt, which draws its own ring.
+  paper:
+    'drop-shadow(0px 1px 1px light-dark(oklch(0 0 0 / 0.06), oklch(0 0 0 / 0.3)))',
   // Modal surfaces (dialogs, drawers): a wide, soft drop over a close one, so
   // the panel lifts clear of the dimmed page.
   dialog:
