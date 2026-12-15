@@ -1,0 +1,13 @@
+permissions:
+  '@tanstack/react-table':
+    skills: [getting-started, migrate-v8-to-v9, table-state]
+  '@ui-sdk/core':
+    skills: true
+skills:
+  dirs:
+    - .agent/skills
+    - .agents/skills
+    - .claude/skills
+    - .cursor/skills
+    - .gemini/skills
+    - .github/skills
