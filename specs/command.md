@@ -77,7 +77,7 @@ number | boolean`, or `false` to show items as given); `status` (`'idle' |
 | `CommandInput` | The search field, an `<input>` in a header row. | `placeholder` (`'Search…'`; also the label unless `aria-label` is set); `icon` (default a search icon; `null` drops it); `children` (after the field, such as an Esc keycap). |
 | `CommandList` | The scrolling listbox, named “Suggestions” unless you pass `aria-label`. | |
 | `CommandVirtualList` | A `CommandList` for the `Command`’s `items` that renders only the rows in view. Flat: no groups or separators. | `children` (`(item, index) => ReactNode`, usually a `CommandItem`, which takes its value and label from the item); `estimateSize` (32); `overscan` (8). |
-| `CommandItem` | One command. A `<div>` by default. | `onSelect(event)` (click or Enter; `preventDefault()` keeps a palette open; a promise keeps the item pending); `value`; `label` (default: its text; what the search matches); `keywords` (`string[]`); `page` (the `CommandPage` it opens); `icon`; `disabled`; `closeOnSelect` (`true`); `render` (e.g. `render={<Link to="/" />}`). |
+| `CommandItem` | One command. A `<div>` by default. | `onSelect(event, details)` (click or Enter; `details.source` says how it was chosen, such as `"keyboard"`; `preventDefault()` keeps a palette open; a promise keeps the item pending); `value`; `label` (default: its text; what the search matches); `keywords` (`string[]`); `page` (the `CommandPage` it opens); `icon`; `disabled`; `closeOnSelect` (`true`); `render` (e.g. `render={<Link to="/" />}`). |
 | `CommandGroup` | Items under a `CommandLabel`; hidden while none match. | |
 | `CommandLabel` | A group heading. | |
 | `CommandSeparator` | A hairline; hidden while searching. | |

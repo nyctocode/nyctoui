@@ -359,12 +359,12 @@ export function CommandItem({
       label={label ?? row?.item.label ?? (textOf(children) || undefined)}
       index={row?.index}
       page={page}
-      onSelect={(event) => {
+      onSelect={(event, details) => {
         // A router link prevents the click's default to navigate itself, so
         // only a `preventDefault()` from this item's own handler keeps the
         // palette open.
         const preventedBefore = event.defaultPrevented
-        const result = onSelect?.(event)
+        const result = onSelect?.(event, details)
         const keepOpen =
           !closeOnSelect ||
           page !== undefined ||
