@@ -18,6 +18,7 @@ Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, pro
 - [Attachment](https://r.nyctoui.dev/specs/attachment.md): A file as a card, with its upload progress or error.
 - [Badge](https://r.nyctoui.dev/specs/badge.md): Short label for a status, a count or a category.
 - [Banner](https://r.nyctoui.dev/specs/banner.md): Strip across the top of a page for a release, a beta or an outage.
+- [Barcode](https://r.nyctoui.dev/specs/barcode.md): QR code, payment slip code or product bars, ready to scan.
 - [Blockquote](https://r.nyctoui.dev/specs/blockquote.md): Words quoted from someone else, with an optional attribution.
 - [Breadcrumbs](https://r.nyctoui.dev/specs/breadcrumbs.md): Trail of links to the current page, with collapsed steps.
 - [Button](https://r.nyctoui.dev/specs/button.md): Pill-shaped action in four variants and three sizes.
