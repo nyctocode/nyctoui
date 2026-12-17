@@ -75,6 +75,7 @@ export interface SegmentedControlItemProps
 export function SegmentedControlItem({
   iconOnly = false,
   sx,
+  children,
   ...props
 }: SegmentedControlItemProps) {
   const size = React.use(SizeContext)
@@ -87,8 +88,39 @@ export function SegmentedControlItem({
         iconOnly && iconOnlyItems[size],
         sx,
       )}
-    />
+    >
+      {wrapText(children)}
+    </UiSegmentedControlItem>
   )
+}
+
+/**
+ * Puts each run of text in a span that can end in an ellipsis. Bare text in
+ * the flex segment can't, so a long label in a narrow row overflowed into
+ * its neighbours; icons stay as they are.
+ */
+function wrapText(children: React.ReactNode) {
+  const out: Array<React.ReactNode> = []
+  let run: Array<string | number> = []
+  const flush = () => {
+    if (run.length === 0) return
+    out.push(
+      <span key={`text-${out.length}`} {...stylex.props(styles.label)}>
+        {run.join('')}
+      </span>,
+    )
+    run = []
+  }
+  // toArray keys the elements and drops null and booleans.
+  for (const child of React.Children.toArray(children)) {
+    if (typeof child === 'string' || typeof child === 'number') run.push(child)
+    else {
+      flush()
+      out.push(child)
+    }
+  }
+  flush()
+  return out
 }
 
 const INSET = sizes._1
@@ -108,6 +140,9 @@ const styles = stylex.create({
     gridAutoColumns: { default: '1fr', [vertical]: 'auto' },
     alignItems: 'stretch',
     flexShrink: 0,
+    // Never wider than its container: the segments share what there is and
+    // the longest label ends in an ellipsis.
+    maxWidth: '100%',
     padding: INSET,
     backgroundColor: colors.bgTint,
     fontFamily: fonts.regular,
@@ -172,6 +207,13 @@ const styles = stylex.create({
     transitionProperty: 'color',
     transitionDuration: motion.control,
     transitionTimingFunction: motion.easeOutQuad,
+  },
+  label: {
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
+    // Room for descenders, which the item's `line-height: 1` would clip.
+    paddingBlock: sizes._1,
   },
 })
 

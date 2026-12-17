@@ -653,14 +653,19 @@ const styles = stylex.create({
     },
     borderBottomStyle: 'solid',
     borderBottomColor: colors.borderTranslucentStrong,
-    // Rows change background at once, as list rows do everywhere.
+    // Rows change background at once, as list rows do everywhere. Hover is
+    // gated on a real pointer, or a tapped row keeps its tint on a phone.
     backgroundImage: {
       default: null,
-      [stylex.when.ancestor(':hover', tableRow)]: overlay(colors.bgHover),
+      [stylex.when.ancestor(':hover', tableRow)]: {
+        default: null,
+        [media.hover]: overlay(colors.bgHover),
+      },
       [stylex.when.ancestor('[data-selected]', tableRow)]: overlay(colors.bgTint),
-      [stylex.when.ancestor(':is([data-selected]:hover)', tableRow)]: overlay(
-        colors.bgTintHover,
-      ),
+      [stylex.when.ancestor(':is([data-selected]:hover)', tableRow)]: {
+        default: overlay(colors.bgTint),
+        [media.hover]: overlay(colors.bgTintHover),
+      },
     },
   },
   foot: {

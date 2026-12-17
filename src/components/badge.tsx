@@ -1,6 +1,7 @@
 import { renderElement, type PartProps } from '@ui-sdk/react/primitive'
 import * as stylex from '@stylexjs/stylex'
 import type { StyleXStyles } from '@stylexjs/stylex'
+import * as React from 'react'
 import type { ComponentProps } from 'react'
 
 import {
@@ -36,6 +37,7 @@ export function Badge({
   variant = 'soft',
   render,
   sx,
+  children,
   ...props
 }: BadgeProps) {
   return renderElement(
@@ -43,6 +45,7 @@ export function Badge({
     {
       'data-tone': tone,
       ...props,
+      children: wrapText(children),
       ...stylex.props(
         styles.base,
         ink[tone],
@@ -52,6 +55,36 @@ export function Badge({
     },
     render,
   )
+}
+
+/**
+ * Puts each run of text in a span that ends in an ellipsis when the badge is
+ * squeezed to its container; bare text in the flex badge would spill out of
+ * it instead. Dots and icons stay as they are.
+ */
+function wrapText(children: BadgeProps['children']) {
+  if (typeof children === 'function') return children
+  const out: Array<React.ReactNode> = []
+  let run: Array<string | number> = []
+  const flush = () => {
+    if (run.length === 0) return
+    out.push(
+      <span key={`text-${out.length}`} {...stylex.props(styles.text)}>
+        {run.join('')}
+      </span>,
+    )
+    run = []
+  }
+  // toArray keys the elements and drops null and booleans.
+  for (const child of React.Children.toArray(children)) {
+    if (typeof child === 'string' || typeof child === 'number') run.push(child)
+    else {
+      flush()
+      out.push(child)
+    }
+  }
+  flush()
+  return out
 }
 
 export interface BadgeDotProps
@@ -90,6 +123,11 @@ const styles = stylex.create({
   },
   outline: {
     backgroundColor: 'transparent',
+  },
+  text: {
+    minWidth: 0,
+    overflow: 'hidden',
+    textOverflow: 'ellipsis',
   },
   dot: {
     flexShrink: 0,
