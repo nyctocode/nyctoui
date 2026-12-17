@@ -60,6 +60,54 @@ const formatTime = (hour: number, minute: number) => `${pad(hour)}:${pad(minute)
 // until a column moves.
 const FALLBACK = { hour: 12, minute: 0 }
 
+const DAY = 24 * 60
+
+/**
+ * The allowed times, in minutes since midnight, from `min` and `max`. When
+ * `min` is later than `max` the range runs overnight, as for a night shift
+ * from 22:00 to 06:00.
+ */
+interface Range {
+  min: number
+  max: number
+}
+
+function toRange(min: string | undefined, max: string | undefined): Range | null {
+  const from = parseTime(min)
+  const to = parseTime(max)
+  if (!from && !to) return null
+  return {
+    min: from ? from.hour * 60 + from.minute : 0,
+    max: to ? to.hour * 60 + to.minute : DAY - 1,
+  }
+}
+
+function inRange(range: Range | null, minutes: number) {
+  if (!range) return true
+  return range.min <= range.max
+    ? minutes >= range.min && minutes <= range.max
+    : minutes >= range.min || minutes <= range.max
+}
+
+/**
+ * The allowed time on the minute grid nearest to `minutes`, so a wheel that
+ * settles outside the range moves back to its edge.
+ */
+function nearestInRange(range: Range, minutes: number, step: number) {
+  let best = minutes
+  let bestDistance = Infinity
+  for (let t = 0; t < DAY; t += step) {
+    if (!inRange(range, t)) continue
+    // Distance around the clock, so 23:50 is close to 00:10.
+    const d = Math.min(Math.abs(t - minutes), DAY - Math.abs(t - minutes))
+    if (d < bestDistance) {
+      best = t
+      bestDistance = d
+    }
+  }
+  return best
+}
+
 /* -------------------------------------------------------------------------- */
 /* Locale clock                                                               */
 /* -------------------------------------------------------------------------- */
@@ -123,6 +171,8 @@ interface TimePickerContextValue {
   setValue: (value: string | null) => void
   hourCycle: TimePickerHourCycle
   minuteStep: number
+  min: string | undefined
+  max: string | undefined
   locale: string | undefined
   disabled: boolean
   size: InputSize
@@ -168,6 +218,13 @@ export interface TimePickerProps
   hourCycle?: TimePickerHourCycle
   /** The minutes the wheel offers, in steps of this many. @default 1 */
   minuteStep?: number
+  /**
+   * The earliest time, like `"09:00"`. Earlier rows are dimmed and the
+   * wheel won't stop on them; typed, an earlier time is invalid.
+   */
+  min?: string
+  /** The latest time, like `"17:30"`. A `max` before `min` runs overnight. */
+  max?: string
   /** The language whose clock and AM/PM labels it shows. Defaults to the page's. */
   locale?: string
   /** Whether it can't be used. */
@@ -189,6 +246,8 @@ export function TimePicker({
   onValueChange,
   hourCycle: hourCycleProp,
   minuteStep = 1,
+  min,
+  max,
   locale,
   disabled = false,
   open,
@@ -207,13 +266,15 @@ export function TimePicker({
       setValue,
       hourCycle: hourCycleProp ?? clock.hourCycle,
       minuteStep,
+      min,
+      max,
       locale,
       disabled,
       size: 'md' as InputSize,
       field,
       setField,
     }),
-    [value, setValue, hourCycleProp, clock.hourCycle, minuteStep, locale, disabled, field],
+    [value, setValue, hourCycleProp, clock.hourCycle, minuteStep, min, max, locale, disabled, field],
   )
   return (
     <TimePickerContext value={context}>
@@ -278,6 +339,8 @@ export function TimePickerInput({ sx, disabled, ...props }: TimePickerInputProps
   return (
     <UiTimeInput
       locale={picker.locale}
+      min={picker.min}
+      max={picker.max}
       disabled={disabled ?? picker.disabled}
       {...props}
       value={picker.value}
@@ -376,6 +439,10 @@ export interface TimePickerWheelProps
   hourCycle?: TimePickerHourCycle
   /** The minutes offered, in steps of this many. @default 1 */
   minuteStep?: number
+  /** The earliest time. Defaults to the picker's. */
+  min?: string
+  /** The latest time. Defaults to the picker's. */
+  max?: string
   locale?: string
   disabled?: boolean
 }
@@ -394,6 +461,8 @@ export function TimePickerWheel({
   onValueChange,
   hourCycle: hourCycleProp,
   minuteStep: minuteStepProp,
+  min: minProp,
+  max: maxProp,
   locale: localeProp,
   disabled: disabledProp,
   sx,
@@ -409,36 +478,71 @@ export function TimePickerWheel({
   const hourCycle = hourCycleProp ?? picker?.hourCycle ?? clock.hourCycle
   const minuteStep = Math.max(1, minuteStepProp ?? picker?.minuteStep ?? 1)
   const disabled = disabledProp ?? picker?.disabled ?? false
+  const min = minProp ?? picker?.min
+  const max = maxProp ?? picker?.max
+  const range = React.useMemo(() => toRange(min, max), [min, max])
 
-  const time = parseTime(value) ?? FALLBACK
+  // With no value yet, the wheels rest on an allowed time.
+  const parsed = parseTime(value)
+  const time =
+    parsed ??
+    (range && !inRange(range, FALLBACK.hour * 60 + FALLBACK.minute)
+      ? (() => {
+          const t = nearestInRange(range, FALLBACK.hour * 60, minuteStep)
+          return { hour: Math.floor(t / 60), minute: t % 60 }
+        })()
+      : FALLBACK)
   // Latest time for the column handlers, which run from scroll timers.
   const timeRef = React.useRef(time)
   timeRef.current = time
 
+  const pm = time.hour >= 12
+  // An hour is allowed when any minute on the grid within it is.
+  const hourAllowed = (hour: number) => {
+    if (!range) return true
+    for (let m = 0; m < 60; m += minuteStep) {
+      if (inRange(range, hour * 60 + m)) return true
+    }
+    return false
+  }
   const hours = React.useMemo(
     () =>
       hourCycle === 12
-        ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((h) => ({
+        ? [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((h, i) => ({
             label: String(h),
             text: String(h),
+            disabled: !hourAllowed(i + (pm ? 12 : 0)),
           }))
-        : Array.from({ length: 24 }, (_, h) => ({ label: pad(h), text: pad(h) })),
-    [hourCycle],
+        : Array.from({ length: 24 }, (_, h) => ({
+            label: pad(h),
+            text: pad(h),
+            disabled: !hourAllowed(h),
+          })),
+    [hourCycle, pm, range, minuteStep],
   )
   const minutes = React.useMemo(
     () =>
       Array.from({ length: Math.ceil(60 / minuteStep) }, (_, i) => ({
         label: pad(i * minuteStep),
         text: pad(i * minuteStep),
+        disabled: !inRange(range, time.hour * 60 + i * minuteStep),
       })),
-    [minuteStep],
+    [minuteStep, range, time.hour],
   )
   const periods = React.useMemo(
     () => [
-      { label: clock.am, text: clock.am },
-      { label: clock.pm, text: clock.pm },
+      {
+        label: clock.am,
+        text: clock.am,
+        disabled: !Array.from({ length: 12 }, (_, h) => h).some(hourAllowed),
+      },
+      {
+        label: clock.pm,
+        text: clock.pm,
+        disabled: !Array.from({ length: 12 }, (_, h) => h + 12).some(hourAllowed),
+      },
     ],
-    [clock.am, clock.pm],
+    [clock.am, clock.pm, range, minuteStep],
   )
 
   const hourIndex = hourCycle === 12 ? time.hour % 12 : time.hour
@@ -449,6 +553,13 @@ export function TimePickerWheel({
   const periodIndex = time.hour >= 12 ? 1 : 0
 
   const commit = (hour: number, minute: number) => {
+    // A row outside the range can still be scrolled past; settling on one
+    // moves to the nearest allowed time, and the wheels glide there.
+    if (range && !inRange(range, hour * 60 + minute)) {
+      const t = nearestInRange(range, hour * 60 + minute, minuteStep)
+      hour = Math.floor(t / 60)
+      minute = t % 60
+    }
     const next = formatTime(hour, minute)
     if (next !== value) setValue(next)
   }
@@ -507,6 +618,8 @@ const SETTLE_MS = 120
 interface WheelOption {
   label: string
   text: string
+  /** Outside `min` and `max`: dimmed, and skipped by keys and notches. */
+  disabled?: boolean
 }
 
 interface WheelColumnProps {
@@ -541,12 +654,17 @@ function WheelColumn({
 }: WheelColumnProps) {
   const ref = React.useRef<HTMLDivElement>(null)
   const [live, setLive] = React.useState(index)
+  // Bumped when a settle lands on a dimmed row, so the column glides back
+  // even if the corrected value keeps its index.
+  const [resync, setResync] = React.useState(0)
+  const mounted = React.useRef(false)
   const last = options.length - 1
 
   // Everything the native listeners read, kept current without re-binding.
   const state = React.useRef({
     index,
     last,
+    options,
     onIndexChange,
     frame: 0,
     target: null as number | null,
@@ -555,6 +673,7 @@ function WheelColumn({
   })
   state.current.index = index
   state.current.last = last
+  state.current.options = options
   state.current.onIndexChange = onIndexChange
 
   const api = React.useMemo(() => {
@@ -562,7 +681,16 @@ function WheelColumn({
     const clamp = (i: number) => Math.max(0, Math.min(s.last, i))
     const read = () => clamp(Math.round((ref.current?.scrollTop ?? 0) / ROW))
     const commit = (i: number) => {
-      if (i !== s.index) s.onIndexChange(i)
+      if (i === s.index) return
+      s.onIndexChange(i)
+      if (s.options[i]?.disabled) setResync((n) => n + 1)
+    }
+    // The nearest allowed row from `from`, moving by `dir`; null past the end.
+    const seek = (from: number, dir: number) => {
+      for (let i = clamp(from); i >= 0 && i <= s.last; i += dir) {
+        if (!s.options[i]?.disabled) return i
+      }
+      return null
     }
     const stop = () => {
       cancelAnimationFrame(s.frame)
@@ -603,21 +731,25 @@ function WheelColumn({
       window.clearTimeout(s.timer)
       if (s.target === null && !s.touching) commit(read())
     }
-    return { clamp, read, commit, stop, scrollTo, settle }
+    return { clamp, read, commit, seek, stop, scrollTo, settle }
   }, [])
 
   // Follow the value when it changes from elsewhere: typed in the field, or
   // another column carrying the hour over.
   React.useLayoutEffect(() => {
     const s = state.current
+    const first = !mounted.current
+    mounted.current = true
     if (s.target === index) return
     if (s.target === null && api.read() === index && !s.touching) {
       setLive(index)
       return
     }
     if (s.touching) return
-    api.scrollTo(index, false)
-  }, [index, api])
+    // Placed at once on mount; afterwards it glides, so a correction back
+    // into the range reads as the wheel settling rather than a jump.
+    api.scrollTo(index, !first)
+  }, [index, resync, api])
 
   // Native listeners: `wheel` must be able to cancel, and React's is passive.
   React.useEffect(() => {
@@ -634,9 +766,9 @@ function WheelColumn({
     const onWheel = (event: WheelEvent) => {
       if (event.ctrlKey || !isNotch(event) || event.deltaY === 0) return
       const from = s.target ?? api.read()
-      const next = api.clamp(from + Math.sign(event.deltaY))
-      // At either end the page scrolls on, as it would past a list.
-      if (next === from) return
+      const next = api.seek(from + Math.sign(event.deltaY), Math.sign(event.deltaY))
+      // At either end, or the range's, the page scrolls on, as past a list.
+      if (next === null || next === from) return
       event.preventDefault()
       api.scrollTo(next, true)
       api.commit(next)
@@ -682,17 +814,20 @@ function WheelColumn({
   // Keys repeat many times a second, so they jump without a glide.
   const onKeyDown = (event: React.KeyboardEvent) => {
     const from = state.current.target ?? index
-    const steps: Record<string, number> = {
-      ArrowUp: from - 1,
-      ArrowDown: from + 1,
-      PageUp: from - 5,
-      PageDown: from + 5,
-      Home: 0,
-      End: last,
+    // Where each key aims, and which way to look for an allowed row.
+    const steps: Record<string, [number, number]> = {
+      ArrowUp: [from - 1, -1],
+      ArrowDown: [from + 1, 1],
+      PageUp: [from - 5, -1],
+      PageDown: [from + 5, 1],
+      Home: [0, 1],
+      End: [last, -1],
     }
     if (!(event.key in steps)) return
     event.preventDefault()
-    const next = api.clamp(steps[event.key])
+    const [aim, dir] = steps[event.key]
+    const next = api.seek(aim, dir) ?? api.seek(aim, -dir)
+    if (next === null) return
     api.scrollTo(next, false)
     api.commit(next)
   }
@@ -718,8 +853,9 @@ function WheelColumn({
             key={option.label}
             aria-hidden
             data-selected={i === live ? '' : undefined}
+            data-disabled={option.disabled ? '' : undefined}
             onClick={() => {
-              if (disabled) return
+              if (disabled || option.disabled) return
               api.scrollTo(i, true)
               api.commit(i)
             }}
@@ -923,6 +1059,8 @@ const styles = stylex.create({
       default: colors.textTertiary,
       '[data-selected]': colors.textPrimary,
     },
+    // Outside min and max: still scrollable past, never settled on.
+    opacity: { default: 1, '[data-disabled]': 0.5 },
   },
 })
 

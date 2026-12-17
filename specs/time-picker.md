@@ -47,12 +47,12 @@ Every part takes `sx`.
 
 | Part | Description | Props |
 |---|---|---|
-| `TimePicker` | Holds the value, the clock and the popup’s open state. Renders a `<div>`. | `value` / `defaultValue` (`string \| null`, `"HH:mm"`); `onValueChange(value)`; `hourCycle` (`12 \| 24`, default the locale’s); `minuteStep` (1); `locale`; `disabled`; `open` / `defaultOpen` / `onOpenChange`. |
+| `TimePicker` | Holds the value, the clock and the popup’s open state. Renders a `<div>`. | `value` / `defaultValue` (`string \| null`, `"HH:mm"`); `onValueChange(value)`; `hourCycle` (`12 \| 24`, default the locale’s); `minuteStep` (1); `min` / `max` (`"09:00"`; rows outside are dimmed, a `max` before `min` runs overnight); `locale`; `disabled`; `open` / `defaultOpen` / `onOpenChange`. |
 | `TimePickerField` | The input box around the input and the trigger; the popup lines up under it. | `size` (`'sm' \| 'md' \| 'lg'`, default `'md'`). |
-| `TimePickerInput` | Where the time is typed, one segment per part (ui-sdk Time Input). A group of spinbuttons. | `name` / `form` / `required` (submits `"HH:mm"`); `min` / `max` (`"09:00"`; invalid outside); `readOnly`; name it with `aria-label` or a `Field`. |
+| `TimePickerInput` | Where the time is typed, one segment per part (ui-sdk Time Input). A group of spinbuttons. | `name` / `form` / `required` (submits `"HH:mm"`); `min` / `max` (default the picker’s; invalid outside); `readOnly`; name it with `aria-label` or a `Field`. |
 | `TimePickerTrigger` | A ghost icon button that opens the wheels. | `aria-label` (default `'Choose time'`). |
 | `TimePickerContent` | The popup, in the top layer, with the hour wheel in focus. | `side` (`'bottom'`); `align` (`'start'`); `anchor`. |
-| `TimePickerWheel` | Hour, minute and, on a 12-hour clock, AM/PM columns under one band. Inside a `TimePicker` it drives the picker. A `<div>` with the group role. | `value` / `defaultValue` / `onValueChange` (on its own); `hourCycle`; `minuteStep`; `locale`; `disabled`; `aria-label`. |
+| `TimePickerWheel` | Hour, minute and, on a 12-hour clock, AM/PM columns under one band. Inside a `TimePicker` it drives the picker. A `<div>` with the group role. | `value` / `defaultValue` / `onValueChange` (on its own); `hourCycle`; `minuteStep`; `min` / `max`; `locale`; `disabled`; `aria-label`. |
 
 Also exported: the types `TimePickerHourCycle`, `TimePickerProps`,
 `TimePickerFieldProps`, `TimePickerInputProps`, `TimePickerWheelProps`.
@@ -77,6 +77,12 @@ Quarter hours only:
 
 ```tsx
 <TimePicker value={time} onValueChange={setTime} minuteStep={15}>…</TimePicker>
+```
+
+A pickup window. Rows outside it are dimmed:
+
+```tsx
+<TimePicker defaultValue="16:45" min="09:00" max="17:30" minuteStep={15}>…</TimePicker>
 ```
 
 With a Date Picker. Join the two values when the form submits
@@ -125,6 +131,10 @@ import { TimePickerWheel } from 'nyctoui/time-picker'
   Tapping a row glides to it.
 - Each column is a spinbutton named Hour, Minute or AM/PM. Arrow keys,
   Page Up and Down (5 rows), Home and End step it at once, with no glide.
+- With `min` and `max`, rows outside the range are dimmed (opacity 0.5).
+  The wheels scroll past them but don’t stop there: settling on one glides
+  to the nearest allowed time, and keys, wheel notches and taps skip them.
+  A typed time outside the range marks the field invalid.
 - A time between minute steps still counts; the wheel shows the step
   before it until a column moves.
 - On touch screens the input’s text is 16px, so iOS doesn’t zoom.
