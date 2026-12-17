@@ -37,6 +37,7 @@ Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, pro
 - [Emoji Picker](https://r.nyctoui.dev/specs/emoji-picker.md): Searchable emoji grid with skin tones, loaded on demand.
 - [Field](https://r.nyctoui.dev/specs/field.md): Label, description and error wired to a control.
 - [File Upload](https://r.nyctoui.dev/specs/file-upload.md): Takes files from a drop zone, the picker or a paste.
+- [Floater](https://r.nyctoui.dev/specs/floater.md): Bar or button floating over a page, dragged between its edges.
 - [Heatmap](https://r.nyctoui.dev/specs/heatmap.md): Grid of cells shaded by value, such as a year of activity.
 - [Image Cropper](https://r.nyctoui.dev/specs/image-cropper.md): Crops an image with a resizable selection or a pan-and-zoom frame.
 - [Input](https://r.nyctoui.dev/specs/input.md): Text input that works alone or with icons and addons.
