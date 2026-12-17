@@ -128,6 +128,34 @@ const euro = new Intl.NumberFormat('en-IE', { style: 'currency', currency: 'EUR'
 </ReceiptItem>
 ```
 
+A QR code or a barcode, in the footer. This one needs `Barcode`. Turn its
+shadow off so it looks printed on the paper:
+
+```tsx
+import { Barcode, code128, qrCode } from 'nyctoui/barcode'
+
+const styles = stylex.create({
+  footer: { gap: sizes._4 },
+  qr: { width: sizes._64, boxShadow: 'none' },
+  bars: { boxShadow: 'none' },
+})
+
+<ReceiptFooter sx={styles.footer}>
+  <Barcode format={qrCode} value={url} alt="QR code that opens this receipt online" sx={styles.qr} />
+  Scan to keep a digital copy
+</ReceiptFooter>
+
+<ReceiptFooter sx={styles.footer}>
+  Returns within 30 days with this receipt
+  <Barcode format={code128} value="20260314002231" alt="Barcode for returning this order" sx={styles.bars}>
+    2026 0314 002231
+  </Barcode>
+</ReceiptFooter>
+```
+
+Up to 14 digits of `code128` fit the 320px paper at full size; letters take
+twice the room.
+
 ## Behavior and accessibility
 
 - Not interactive. It shows amounts as passed and doesn’t add them up or
