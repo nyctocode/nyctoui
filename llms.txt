@@ -63,6 +63,7 @@ Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, pro
 - [Table](https://r.nyctoui.dev/specs/table.md): Rows of data that sort, select, pin and scroll both ways.
 - [Tag Input](https://r.nyctoui.dev/specs/tag-input.md): Collects tags: typed, pasted or picked from suggestions.
 - [Textarea](https://r.nyctoui.dev/specs/textarea.md): Multi-line text input that can grow with its content.
+- [Time Picker](https://r.nyctoui.dev/specs/time-picker.md): Time field with scrolling hour and minute wheels.
 - [Toast](https://r.nyctoui.dev/specs/toast.md): Brief notices that stack in a corner and swipe away.
 - [Tooltip](https://r.nyctoui.dev/specs/tooltip.md): Short label for a control, shown on hover and focus.
 - [Tree](https://r.nyctoui.dev/specs/tree.md): Nested, expandable rows with arrow-key navigation.
