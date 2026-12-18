@@ -1300,7 +1300,8 @@ const styles = stylex.create({
     lineHeight: 'inherit',
     textAlign: 'start',
     textDecoration: 'none',
-    cursor: 'default',
+    // Links show the pointer; buttons keep the default cursor.
+    cursor: { default: 'default', '[href]': 'pointer' },
     WebkitTapHighlightColor: 'transparent',
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
     outlineWidth: borders.ring,

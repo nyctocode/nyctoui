@@ -477,7 +477,8 @@ const styles = stylex.create({
     },
     opacity: { default: 1, '[data-disabled]': 0.5 },
     outlineStyle: 'none',
-    cursor: 'default',
+    // Items rendered as links show the pointer.
+    cursor: { default: 'default', '[href]': 'pointer' },
     userSelect: 'none',
     WebkitTapHighlightColor: 'transparent',
   },

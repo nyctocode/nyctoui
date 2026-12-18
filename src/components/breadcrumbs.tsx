@@ -273,7 +273,8 @@ const styles = stylex.create({
       '[data-open]': colors.bgHover,
     },
     textDecoration: 'none',
-    cursor: 'default',
+    // The current page renders without an href and keeps the default cursor.
+    cursor: { default: 'default', '[href]': 'pointer' },
     userSelect: 'none',
     WebkitTapHighlightColor: 'transparent',
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },

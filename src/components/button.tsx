@@ -145,8 +145,9 @@ const styles = stylex.create({
     whiteSpace: 'nowrap',
     textDecoration: 'none',
     userSelect: 'none',
-    // Controls keep the default cursor, as native apps do; a pointer is opt-in.
-    cursor: 'default',
+    // Controls keep the default cursor, as native apps do; a button that
+    // renders a link navigates, so it shows the pointer like any link.
+    cursor: { default: 'default', '[href]': 'pointer' },
     WebkitTapHighlightColor: 'transparent',
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
     outlineWidth: borders.ring,

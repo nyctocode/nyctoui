@@ -49,6 +49,7 @@ Each component has a spec at `https://r.nyctoui.dev/specs/<name>.md` (parts, pro
 - [Number Input](https://r.nyctoui.dev/specs/number-input.md): Numeric field with step buttons, formatting and drag to scrub.
 - [Panel](https://r.nyctoui.dev/specs/panel.md): Titled card of rows, as on a settings page.
 - [Password Input](https://r.nyctoui.dev/specs/password-input.md): Password field with a show toggle, Caps Lock hint and rules.
+- [Phone Input](https://r.nyctoui.dev/specs/phone-input.md): Phone number field with a country flag picker and calling code.
 - [Phone](https://r.nyctoui.dev/specs/phone.md): An iPhone drawn to scale, with a screen for real content.
 - [Popover](https://r.nyctoui.dev/specs/popover.md): Panel anchored to a button, for a short form or details.
 - [Progress](https://r.nyctoui.dev/specs/progress.md): How far a task has got, or that it is still running.

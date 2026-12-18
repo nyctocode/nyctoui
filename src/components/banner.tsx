@@ -235,7 +235,7 @@ const styles = stylex.create({
     },
     transitionProperty: 'text-decoration-color',
     transitionDuration: motion.control,
-    cursor: 'default',
+    cursor: { default: 'default', '[href]': 'pointer' },
     outlineStyle: { default: 'none', ':focus-visible': 'solid' },
     outlineWidth: borders.ring,
     outlineOffset: borders.ring,

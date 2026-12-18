@@ -329,6 +329,9 @@ const styles = stylex.create({
     flexDirection: 'column',
     minWidth: 'var(--anchor-width)',
     maxWidth: `min(${sizes._160}, var(--available-width))`,
+    // ui-sdk sets --available-height on the popup only (it doesn't inherit),
+    // so the cap lives here and the list shrinks and scrolls inside it.
+    maxHeight: `min(${sizes._200}, var(--available-height))`,
     borderWidth: borders.hairline,
     borderStyle: 'solid',
     borderColor: colors.borderPopover,
@@ -372,7 +375,6 @@ const styles = stylex.create({
     flexGrow: 1,
     flexShrink: 1,
     minHeight: 0,
-    maxHeight: `min(${sizes._200}, var(--available-height))`,
     padding: LIST_PADDING,
     overflowY: 'auto',
     overscrollBehavior: 'contain',
